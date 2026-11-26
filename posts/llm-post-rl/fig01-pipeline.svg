@@ -1,0 +1,100 @@
+<svg width="940" height="500" viewBox="0 0 940 500" xmlns="http://www.w3.org/2000/svg">
+<rect width="940" height="500" fill="#FFFFFF"/>
+<text x="30" y="30" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0F172A">fig.1 - the post-training pipeline: pretrain &#8594; SFT &#8594; reward model &#8594; RL &#8594; deployment</text>
+
+<!-- feedback arrow r_phi -> RL (routes above panels) -->
+<path d="M 604 252 L 604 38 L 836 38 L 836 98" fill="none" stroke="#D97706" stroke-width="2.2" stroke-dasharray="6,4"/>
+<polyline points="836,98 831,88 841,88" fill="none" stroke="#D97706" stroke-width="2.2"/>
+<text x="700" y="32" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#92400E" text-anchor="middle">r_&#966; scores the rollouts (or a rule-based verifier replaces it)</text>
+
+<!-- panel 1: pretraining -->
+<rect x="40" y="52" width="200" height="260" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+<text x="140" y="76" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">STAGE 0 &#183; pretraining</text>
+<rect x="60" y="92" width="160" height="54" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.8"/>
+<text x="140" y="114" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">web + code corpus</text>
+<text x="140" y="132" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B" text-anchor="middle">10^13 - 10^15 tokens</text>
+<line x1="140" y1="146" x2="140" y2="164" stroke="#334155" stroke-width="2.2"/>
+<polyline points="140,164 135,155 145,155" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="60" y="168" width="160" height="54" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.8"/>
+<text x="140" y="188" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">causal LM objective</text>
+<text x="140" y="207" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B" text-anchor="middle">L = -E[ log p(x_t | x_&lt;t) ]</text>
+<line x1="140" y1="222" x2="140" y2="240" stroke="#334155" stroke-width="2.2"/>
+<polyline points="140,240 135,231 145,231" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="60" y="244" width="160" height="44" rx="8" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+<text x="140" y="263" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">base policy &#960;_0</text>
+<text x="140" y="279" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">capabilities, but raw behavior</text>
+
+<!-- panel 2: SFT -->
+<rect x="272" y="52" width="200" height="260" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+<text x="372" y="76" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">STAGE 1 &#183; SFT</text>
+<rect x="292" y="92" width="160" height="54" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="372" y="112" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E3A8A" text-anchor="middle">instruction pairs</text>
+<text x="372" y="130" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#1E3A8A" text-anchor="middle">(x_i, y_i*): 10^4 - 10^6 samples</text>
+<line x1="372" y1="146" x2="372" y2="164" stroke="#334155" stroke-width="2.2"/>
+<polyline points="372,164 367,155 377,155" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="292" y="168" width="160" height="54" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="372" y="188" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E3A8A" text-anchor="middle">teacher forcing</text>
+<text x="372" y="207" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#1E3A8A" text-anchor="middle">L_SFT = -E[ log &#960;(y* | x) ]</text>
+<line x1="372" y1="222" x2="372" y2="240" stroke="#334155" stroke-width="2.2"/>
+<polyline points="372,240 367,231 377,231" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="292" y="244" width="160" height="44" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="372" y="263" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">chat model &#960;_SFT</text>
+<text x="372" y="279" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1E3A8A" text-anchor="middle">follows instructions, format</text>
+
+<!-- panel 3: reward model -->
+<rect x="504" y="52" width="200" height="260" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+<text x="604" y="76" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">STAGE 2 &#183; reward model</text>
+<rect x="524" y="92" width="160" height="54" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="604" y="112" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#92400E" text-anchor="middle">preference pairs</text>
+<text x="604" y="130" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#92400E" text-anchor="middle">(x, y_w, y_l): w preferred</text>
+<line x1="604" y1="146" x2="604" y2="164" stroke="#334155" stroke-width="2.2"/>
+<polyline points="604,164 599,155 609,155" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="524" y="168" width="160" height="54" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="604" y="188" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#92400E" text-anchor="middle">Bradley-Terry MLE</text>
+<text x="604" y="207" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#92400E" text-anchor="middle">L = -log &#963;( r_w - r_l )</text>
+<line x1="604" y1="222" x2="604" y2="240" stroke="#334155" stroke-width="2.2"/>
+<polyline points="604,240 599,231 609,231" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="524" y="244" width="160" height="44" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="604" y="263" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#92400E" text-anchor="middle">reward model r_&#966;</text>
+<text x="604" y="279" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#92400E" text-anchor="middle">a learned proxy of quality</text>
+
+<!-- panel 4: RL -->
+<rect x="736" y="52" width="200" height="260" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+<text x="836" y="76" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">STAGE 3 &#183; RL (online)</text>
+<rect x="756" y="92" width="160" height="54" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/>
+<text x="836" y="112" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#065F46" text-anchor="middle">rollouts + scoring</text>
+<text x="836" y="130" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#065F46" text-anchor="middle">y ~ &#960;_&#952;(x), scored by r_&#966;</text>
+<line x1="836" y1="146" x2="836" y2="164" stroke="#334155" stroke-width="2.2"/>
+<polyline points="836,164 831,155 841,155" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="756" y="168" width="160" height="54" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/>
+<text x="836" y="188" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#065F46" text-anchor="middle">policy gradient update</text>
+<text x="836" y="207" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#065F46" text-anchor="middle">max E[r] - &#946;&#183;KL(&#960; &#8741; &#960;_ref)</text>
+<line x1="836" y1="222" x2="836" y2="240" stroke="#334155" stroke-width="2.2"/>
+<polyline points="836,240 831,231 841,231" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="756" y="244" width="160" height="44" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+<text x="836" y="263" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#065F46" text-anchor="middle">aligned / reasoning model</text>
+<text x="836" y="279" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#065F46" text-anchor="middle">behavior shaped toward the reward</text>
+
+<!-- checkpoint arrows between result chips -->
+<line x1="220" y1="266" x2="292" y2="266" stroke="#334155" stroke-width="2.4"/>
+<polyline points="292,266 283,261 283,271" fill="none" stroke="#334155" stroke-width="2.4"/>
+<line x1="452" y1="266" x2="524" y2="266" stroke="#334155" stroke-width="2.4"/>
+<polyline points="524,266 515,261 515,271" fill="none" stroke="#334155" stroke-width="2.4"/>
+<line x1="684" y1="266" x2="756" y2="266" stroke="#334155" stroke-width="2.4"/>
+<polyline points="756,266 747,261 747,271" fill="none" stroke="#334155" stroke-width="2.4"/>
+
+<!-- bottom band: what changes -->
+<rect x="40" y="336" width="430" height="86" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+<text x="60" y="360" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A">what actually changes</text>
+<text x="60" y="380" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">data: 10^3 - 10^6 samples (vs 10^13+ tokens)</text>
+<text x="60" y="397" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">compute: often &lt; 1% of pretraining</text>
+<text x="60" y="414" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">effect: behavior, format, reasoning - not new knowledge</text>
+<rect x="490" y="336" width="430" height="86" rx="10" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/>
+<text x="510" y="360" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#4C1D95">deployment: test-time compute</text>
+<text x="510" y="380" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#4C1D95">Best-of-N with verifier, self-consistency voting</text>
+<text x="510" y="397" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#4C1D95">budget forcing / length control (s1, L1)</text>
+<text x="510" y="414" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#4C1D95">RL (stage 3) trains the model to USE this compute</text>
+
+<text x="60" y="452" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">same base + different post-training = different products: InstructGPT (SFT+RLHF), o1 / DeepSeek-R1 (RLVR + long CoT), modern chat (iterative RM + DPO/GRPO)</text>
+<text x="60" y="474" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">stages 1-3 are often iterated: RL generates new prompts + answers &#8594; retrain SFT / RM on fresh data (self-improvement loop)</text>
+</svg>

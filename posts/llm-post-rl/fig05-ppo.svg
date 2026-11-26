@@ -1,0 +1,66 @@
+<svg width="940" height="480" viewBox="0 0 940 480" xmlns="http://www.w3.org/2000/svg">
+<rect width="940" height="480" fill="#FFFFFF"/>
+<text x="30" y="30" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0F172A">fig.5 - the PPO objective: clipped importance ratio as a trust region</text>
+
+<!-- left: objective decomposition -->
+<rect x="40" y="56" width="440" height="196" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+<text x="56" y="80" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">token-level PPO objective for LLMs</text>
+<text x="56" y="108" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1E3A8A">L(&#952;) = E_t[ min( &#961;_t A_t , clip(&#961;_t, 1-&#949;, 1+&#949;) A_t ) ] - &#946; D_KL(&#960;_&#952; &#8741; &#960;_ref)</text>
+<text x="56" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">&#961;_t = &#960;_&#952;(y_t|s_t) / &#960;_old(y_t|s_t)   - importance ratio: reuse each rollout K epochs</text>
+<text x="56" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">A_t   - advantage (GAE or group-relative), the learning signal</text>
+<text x="56" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">clip(&#961;, 1-&#949;, 1+&#949;)   - trust region in probability-ratio space, per token</text>
+<text x="56" y="196" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155">-&#946; KL(&#960;_&#952; &#8741; &#960;_ref)   - keeps the policy near the frozen reference (anti reward-hacking)</text>
+<text x="56" y="222" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">min(.) = pessimistic bound: whenever clipping is active, take the worse of the two terms</text>
+<text x="56" y="240" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">at &#961;=1 (fresh samples) the gradient equals the vanilla policy gradient</text>
+
+<!-- right: plot A>0 -->
+<rect x="500" y="56" width="206" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="516" y="78" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#065F46">A_t &gt; 0 (good token)</text>
+<line x1="526" y1="230" x2="690" y2="230" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="526" y1="230" x2="526" y2="96" stroke="#94A3B8" stroke-width="1.5"/>
+<polyline points="690,230 683,225 683,235" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+<polyline points="526,230 626,170 690,170" fill="none" stroke="#2563EB" stroke-width="2.6"/>
+<line x1="626" y1="170" x2="690" y2="110" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<line x1="606" y1="230" x2="606" y2="96" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4,4"/>
+<line x1="626" y1="230" x2="626" y2="96" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4,4"/>
+<text x="606" y="244" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#DC2626" text-anchor="middle">&#961;=1</text>
+<text x="628" y="244" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#D97706" text-anchor="middle">1+&#949;</text>
+<text x="660" y="100" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#64748B">unclipped &#961;A</text>
+<text x="516" y="105" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#334155">flat beyond 1+&#949;:</text>
+<text x="516" y="120" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#334155">no extra gain from</text>
+<text x="516" y="135" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#334155">overshooting the ratio</text>
+
+<!-- right: plot A<0 -->
+<rect x="724" y="56" width="206" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="740" y="78" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#7F1D1D">A_t &lt; 0 (bad token)</text>
+<line x1="750" y1="120" x2="914" y2="120" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="750" y1="120" x2="750" y2="230" stroke="#94A3B8" stroke-width="1.5"/>
+<polyline points="914,120 907,115 907,125" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+<polyline points="750,152 814,152 886,188 914,202" fill="none" stroke="#2563EB" stroke-width="2.6"/>
+<line x1="830" y1="120" x2="830" y2="230" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4,4"/>
+<line x1="814" y1="120" x2="814" y2="230" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4,4"/>
+<text x="830" y="240" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#DC2626" text-anchor="middle">&#961;=1</text>
+<text x="812" y="240" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#D97706" text-anchor="middle">1-&#949;</text>
+<text x="740" y="100" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#334155">flat below 1-&#949;: no</text>
+<text x="740" y="115" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#334155">reward for suppressing</text>
+<text x="770" y="175" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#64748B">beyond 1+&#949; the</text>
+<text x="770" y="190" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#64748B">penalty keeps growing</text>
+<text x="516" y="264" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">x-axis: &#961; in [0,2];  y-axis: objective in units of A_t. the blue curve is what PPO actually maximizes.</text>
+
+<!-- bottom: two KL implementations -->
+<rect x="40" y="292" width="430" height="132" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="56" y="316" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#92400E">implementation A: reward shaping (InstructGPT)</text>
+<text x="56" y="340" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#92400E">r_t &#8592; r_t - &#946; log[ &#960;_&#952;(y_t|s_t) / &#960;_ref(y_t|s_t) ]</text>
+<text x="56" y="362" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">KL is folded into the return; the critic learns the shaped value</text>
+<text x="56" y="380" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">one gradient path; KL acts on every token through GAE</text>
+<text x="56" y="398" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#92400E">harder to log: KL is implicit in A_t</text>
+<rect x="490" y="292" width="440" height="132" rx="10" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/>
+<text x="506" y="316" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#4C1D95">implementation B: separate value penalty (Llama-2 style)</text>
+<text x="506" y="340" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#4C1D95">L = E[ min(&#961;A, clip&#183;A) ] - &#946;&#402; E_t[ KL_t ]   (measured per token)</text>
+<text x="506" y="362" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#4C1D95">A_t computed from the raw reward; KL added to the loss directly</text>
+<text x="506" y="380" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#4C1D95">KL visible in logs; easier to target a nats/token budget</text>
+<text x="506" y="398" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#4C1D95">both versions are correct; do NOT double-count KL (common bug)</text>
+
+<text x="40" y="452" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">typical values: &#949; = 0.2 (clip), K = 2-4 inner epochs, &#946; tuned to keep per-token KL &#8776; 0.01-0.1 nats; batch = hundreds of responses.</text>
+<text x="40" y="470" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">the ratio &#961; is computed per token with the OLD policy frozen at rollout time; ratio explosion / collapse is the classic failure mode (ch.12).</text>
+</svg>

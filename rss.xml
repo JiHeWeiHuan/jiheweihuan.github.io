@@ -1,10 +1,372 @@
-<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>几何为欢的云站</title><description>To be yourself</description><link>https://jiheweihuan.github.io/</link><templateTheme>Firefly</templateTheme><templateThemeVersion>6.9.4</templateThemeVersion><templateThemeUrl>https://github.com/CuteLeaf/Firefly</templateThemeUrl><lastBuildDate>2026年6月16日 21:30:53</lastBuildDate><item><title>沐曦GPU尝试使用遇到的问题</title><link>https://jiheweihuan.github.io/posts/mxgpu/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/mxgpu/</guid><description>尝试沐曦GPU踩坑到放弃</description><pubDate>Fri, 05 Jun 2026 00:00:00 GMT</pubDate><content:encoded>&lt;section&gt;&lt;h5&gt;1.github clone换源&lt;a href=&quot;#1github-clone换源&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h5&gt;&lt;section&gt;&lt;h6&gt;①一键换源&lt;a href=&quot;#一键换源&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h6&gt;&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;Terminal window&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;1&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;git&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;config&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;--global&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;url.&quot;https://gh-proxy.org/https://github.com/&quot;.insteadOf&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;&quot;https://gitclone.com/&quot;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/section&gt;&lt;section&gt;&lt;h6&gt;②查看配置&lt;a href=&quot;#查看配置&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h6&gt;&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;Terminal window&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;1&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;vim&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;~/.gitconfig&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/section&gt;&lt;/section&gt;
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>几何为欢的云站</title><description>To be yourself</description><link>https://jiheweihuan.github.io/</link><templateTheme>Firefly</templateTheme><templateThemeVersion>6.9.4</templateThemeVersion><templateThemeUrl>https://github.com/CuteLeaf/Firefly</templateThemeUrl><lastBuildDate>2026年11月26日 18:22:32</lastBuildDate><item><title>大语言模型后训练与强化学习：一份 68 页的详细研究报告</title><link>https://jiheweihuan.github.io/posts/llm-post-training-rl/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/llm-post-training-rl/</guid><description>从策略梯度推导、PPO/DPO/GRPO 到 RLVR 与 DeepSeek-R1：一份包含完整数学推导、15 幅原理图和可运行代码的后训练研究报告，可直接在页面中阅读 PDF。</description><pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;最近把过去一段时间整理的后训练与强化学习笔记系统化成了一份完整报告：
+&lt;strong&gt;《大语言模型后训练与强化学习：对齐理论 · RLHF/RLVR 算法推导 · 推理强化 · 系统工程》&lt;/strong&gt;。
+全文 &lt;strong&gt;68 页、15 章&lt;/strong&gt;，包含从策略梯度定理到 GRPO/DAPO 的完整数学推导、
+15 幅原创 SVG 原理图，以及一个可直接运行的 GRPO 参考实现。&lt;/p&gt;
+&lt;p&gt;下面可以直接在页面里阅读；如果浏览器不支持内嵌 PDF，请用页面的下载按钮。&lt;/p&gt;
+&lt;section&gt;&lt;h2&gt;在线阅读&lt;a href=&quot;#在线阅读&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;您的浏览器不支持内嵌 PDF，请使用下方链接。&lt;blockquote&gt;&lt;p&gt;📄 &lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf&quot;&gt;在新窗口打开 PDF&lt;/a&gt; · ⬇️ &lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf&quot;&gt;下载 PDF（766 KB，68 页）&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;&lt;p&gt;&lt;em&gt;移动端提示：iOS Safari 可能不会内联显示 PDF，点击上面的“在新窗口打开”即可用系统阅读器查看。&lt;/em&gt;&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;报告覆盖了什么&lt;a href=&quot;#报告覆盖了什么&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;报告按三条主线组织，每条都尽量做到“从零可重复”：&lt;/p&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;数学主线&lt;/strong&gt;：策略梯度定理与方差分析、GAE 推导、重要性采样误差的 &lt;span&gt;&lt;span&gt;exp⁡(2 KL)\exp(2\,\mathrm{KL})&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;exp&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;KL&lt;/span&gt;&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 放大、
+Bradley–Terry 奖励模型的极大似然、RLHF 目标的拉格朗日闭式解、DPO 换元、GRPO 组基线的偏差-方差分析。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;算法主线&lt;/strong&gt;：SFT → 奖励模型（ORM/PRM/Math-Shepherd）→ PPO → DPO 家族（IPO/KTO/SimPO/ORPO）
+→ GRPO/Dr.GRPO/DAPO → RLVR 与 PRIME → 测试时计算扩展。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;工程主线&lt;/strong&gt;：四种系统架构（colocate / 分离 / hybrid / 异步）、vLLM rollout 与权重同步、
+完整 PyTorch 参考实现、超参数清单、8 类故障排查表与训练健康度诊断。&lt;/li&gt;
+&lt;/ul&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;章节导航&lt;a href=&quot;#章节导航&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;点击章节可直接跳到 PDF 对应页：&lt;/p&gt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;章节&lt;/th&gt;&lt;th&gt;主题&lt;/th&gt;&lt;th&gt;PDF 页&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;引言：后训练决定模型“是谁”&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=7&quot;&gt;第 7 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;数学基础：策略梯度、方差控制与 KL 约束&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=11&quot;&gt;第 11 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;监督微调：格式、任务与行为克隆&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=17&quot;&gt;第 17 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;奖励建模：从人类偏好的标量化&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=20&quot;&gt;第 20 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;RLHF-PPO：完整剖析&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=23&quot;&gt;第 23 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;直接偏好优化：闭式解与分类损失&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=27&quot;&gt;第 27 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;GRPO 与组相对方法：删除 critic&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=31&quot;&gt;第 31 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;RLVR 与推理强化：R1 的完整故事&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=34&quot;&gt;第 34 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;测试时计算扩展：用推理 FLOPs 换精度&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=38&quot;&gt;第 38 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;前沿专题：自博弈、智能体 RL、多模态与蒸馏&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=42&quot;&gt;第 42 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;11&lt;/td&gt;&lt;td&gt;训练框架与系统架构&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=45&quot;&gt;第 45 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;12&lt;/td&gt;&lt;td&gt;工程实践：参考实现、配置与排错&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=49&quot;&gt;第 49 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;13&lt;/td&gt;&lt;td&gt;性能优化：算力配比与算法-系统协同&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=53&quot;&gt;第 53 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;14&lt;/td&gt;&lt;td&gt;评测与训练诊断&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=56&quot;&gt;第 56 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;15&lt;/td&gt;&lt;td&gt;开放问题与总结&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=59&quot;&gt;第 59 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;附录&lt;/td&gt;&lt;td&gt;符号表、算法速查、完整训练循环&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=62&quot;&gt;第 62 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;几幅原理图&lt;a href=&quot;#几幅原理图&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;后训练全景（预训练 → SFT → 奖励模型 → RL → 测试时计算）：&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;figure&gt;&lt;img src=&quot;/posts/llm-post-rl/fig01-pipeline.svg&quot; alt=&quot;后训练流水线全景&quot; /&gt;&lt;figcaption&gt;后训练流水线全景&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;GRPO 的核心：用同一提示的 &lt;span&gt;&lt;span&gt;GG&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;G&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 个采样构成对照组，组均值基线替代 critic：&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;figure&gt;&lt;img src=&quot;/posts/llm-post-rl/fig08-grpo.svg&quot; alt=&quot;GRPO 组相对优势&quot; /&gt;&lt;figcaption&gt;GRPO 组相对优势&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;RLVR：把奖励从“学出来的代理”换成“不可攻破的规则”：&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;figure&gt;&lt;img src=&quot;/posts/llm-post-rl/fig09-rlvr.svg&quot; alt=&quot;RLVR 流水线&quot; /&gt;&lt;figcaption&gt;RLVR 流水线&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;PPO 的 clip 目标为什么取 &lt;span&gt;&lt;span&gt;min⁡\min&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;min&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;——上下两侧的有效景观：&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;figure&gt;&lt;img src=&quot;/posts/llm-post-rl/fig05-ppo.svg&quot; alt=&quot;PPO clip 目标&quot; /&gt;&lt;figcaption&gt;PPO clip 目标&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;一点说明&lt;a href=&quot;#一点说明&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;报告使用 XeLaTeX + &lt;code&gt;ctexbook&lt;/code&gt; 排版，数学公式全部为可复制的 LaTeX 源码表达；
+15 幅 SVG 源图随报告一同提供，可直接编辑复用。&lt;/li&gt;
+&lt;li&gt;如需本地重编译：在报告目录中运行两次 &lt;code&gt;xelatex -interaction=nonstopmode main.tex&lt;/code&gt;
+（第一次生成目录与交叉引用，第二次解析）。&lt;/li&gt;
+&lt;li&gt;如果只想先看结论：第 1 章给出全景和符号，第 7、8 章是当前 RLVR 路线的核心，
+第 12、14 章是可直接照搬的工程与诊断清单。&lt;/li&gt;
+&lt;/ul&gt;&lt;/section&gt;</content:encoded></item><item><title>CSAPP笔记</title><link>https://jiheweihuan.github.io/posts/csapp/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/csapp/</guid><description>笔记，图表，记忆点，逻辑</description><pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;&lt;/p&gt;&lt;figure&gt;&lt;img src=&quot;/posts/csapp/img01.png&quot; alt=&quot;CSAPP 笔记图 1&quot; /&gt;&lt;figcaption&gt;CSAPP 笔记图 1&lt;/figcaption&gt;&lt;/figure&gt;
+ABCD:
+register add x
+register basement x
+register counter x
+register data x
+Pointers:
+register source index
+register destination index
+register basement pointer
+register stack pointer
+Numbers:
+cache:
+r8 r9 r10 r11
+saved by caller:
+r12 r13 r14 r15&lt;p&gt;&lt;/p&gt;
+&lt;p&gt;&lt;/p&gt;&lt;figure&gt;&lt;img src=&quot;/posts/csapp/img04.png&quot; alt=&quot;CSAPP 笔记图 2&quot; /&gt;&lt;figcaption&gt;CSAPP 笔记图 2&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;&lt;/p&gt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;规则&lt;/th&gt;&lt;th&gt;说明&lt;/th&gt;&lt;th&gt;适用范围&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;规则 1：前缀或后缀&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;64 位 = 在核心字母前加 &lt;code&gt;r&lt;/code&gt;；32 位 = 加 &lt;code&gt;e&lt;/code&gt;（extended）；16 位 = 只写核心字母；8 位 = 末尾加 &lt;code&gt;l&lt;/code&gt;（low）或 &lt;code&gt;h&lt;/code&gt;（high 8 位）&lt;/td&gt;&lt;td&gt;前 8 个&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;规则 2：后缀&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;不加后缀表示 64 位；&lt;code&gt;d&lt;/code&gt; = double word（32）；&lt;code&gt;w&lt;/code&gt; = word（16）；&lt;code&gt;b&lt;/code&gt; = byte（8）&lt;/td&gt;&lt;td&gt;r8–r15&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;64&lt;/th&gt;&lt;th&gt;32&lt;/th&gt;&lt;th&gt;16&lt;/th&gt;&lt;th&gt;8 低&lt;/th&gt;&lt;th&gt;8 高&lt;/th&gt;&lt;th&gt;常见用途&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;rax&lt;/td&gt;&lt;td&gt;eax&lt;/td&gt;&lt;td&gt;ax&lt;/td&gt;&lt;td&gt;al&lt;/td&gt;&lt;td&gt;ah&lt;/td&gt;&lt;td&gt;累加、返回值&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rbx&lt;/td&gt;&lt;td&gt;ebx&lt;/td&gt;&lt;td&gt;bx&lt;/td&gt;&lt;td&gt;bl&lt;/td&gt;&lt;td&gt;bh&lt;/td&gt;&lt;td&gt;基址、被调用者保存&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rcx&lt;/td&gt;&lt;td&gt;ecx&lt;/td&gt;&lt;td&gt;cx&lt;/td&gt;&lt;td&gt;cl&lt;/td&gt;&lt;td&gt;ch&lt;/td&gt;&lt;td&gt;计数、循环（Win 第 1 参数）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rdx&lt;/td&gt;&lt;td&gt;edx&lt;/td&gt;&lt;td&gt;dx&lt;/td&gt;&lt;td&gt;dl&lt;/td&gt;&lt;td&gt;dh&lt;/td&gt;&lt;td&gt;数据、乘除高位（Win 第 2 参数）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rsi&lt;/td&gt;&lt;td&gt;esi&lt;/td&gt;&lt;td&gt;si&lt;/td&gt;&lt;td&gt;sil&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;源变址（Linux 第 2 参数）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rdi&lt;/td&gt;&lt;td&gt;edi&lt;/td&gt;&lt;td&gt;di&lt;/td&gt;&lt;td&gt;dil&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;目的变址（Linux 第 1 参数）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rbp&lt;/td&gt;&lt;td&gt;ebp&lt;/td&gt;&lt;td&gt;bp&lt;/td&gt;&lt;td&gt;bpl&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;栈帧基址&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rsp&lt;/td&gt;&lt;td&gt;esp&lt;/td&gt;&lt;td&gt;sp&lt;/td&gt;&lt;td&gt;spl&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;栈顶指针&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r8&lt;/td&gt;&lt;td&gt;r8d&lt;/td&gt;&lt;td&gt;r8w&lt;/td&gt;&lt;td&gt;r8b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;第 5 参数&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r9&lt;/td&gt;&lt;td&gt;r9d&lt;/td&gt;&lt;td&gt;r9w&lt;/td&gt;&lt;td&gt;r9b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;第 6 参数&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r10&lt;/td&gt;&lt;td&gt;r10d&lt;/td&gt;&lt;td&gt;r10w&lt;/td&gt;&lt;td&gt;r10b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;临时&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r11&lt;/td&gt;&lt;td&gt;r11d&lt;/td&gt;&lt;td&gt;r11w&lt;/td&gt;&lt;td&gt;r11b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;临时&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r12&lt;/td&gt;&lt;td&gt;r12d&lt;/td&gt;&lt;td&gt;r12w&lt;/td&gt;&lt;td&gt;r12b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;被调用者保存&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r13&lt;/td&gt;&lt;td&gt;r13d&lt;/td&gt;&lt;td&gt;r13w&lt;/td&gt;&lt;td&gt;r13b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;被调用者保存&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r14&lt;/td&gt;&lt;td&gt;r14d&lt;/td&gt;&lt;td&gt;r14w&lt;/td&gt;&lt;td&gt;r14b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;被调用者保存&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r15&lt;/td&gt;&lt;td&gt;r15d&lt;/td&gt;&lt;td&gt;r15w&lt;/td&gt;&lt;td&gt;r15b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;被调用者保存&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</content:encoded></item><item><title>我为何学习和工作</title><link>https://jiheweihuan.github.io/posts/why-i-learn-and-work/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/why-i-learn-and-work/</guid><pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;首先，我是人，我活着，我的生存不需要失去人性。
+其次，我需要人生过得幸福和满足，做到一些有意义的事，建立一些有意义的关系。
+最后，我要把自己的人生时刻充满希望和幸福地活着，即使遇到问题，也不影响我的心情，因为悲伤和焦虑和攀比是最没用的东西，不能让我活的幸福。
+我的生命&lt;/p&gt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;比例&lt;/th&gt;&lt;th&gt;项目&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;10%&lt;/td&gt;&lt;td&gt;父母&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5%&lt;/td&gt;&lt;td&gt;对象&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;15%&lt;/td&gt;&lt;td&gt;爱好&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;25%&lt;/td&gt;&lt;td&gt;事业&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;25%&lt;/td&gt;&lt;td&gt;存在&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5%&lt;/td&gt;&lt;td&gt;朋友&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</content:encoded></item><item><title>我何以活着</title><link>https://jiheweihuan.github.io/posts/how-l-live/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/how-l-live/</guid><description>聊一聊我为什么要活着，我为什么要学cs，为什么又因为cs痛苦</description><pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate><content:encoded>&lt;section&gt;&lt;h3&gt;1.为什么活着？&lt;a href=&quot;#1为什么活着&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;为了家庭，为了未来和过去的自己，为了不浪费存在本身。&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h3&gt;2.为什么要学cs、ai？&lt;a href=&quot;#2为什么要学csai&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;更加前沿未来，小时候的理想，相似的朋友们，与生俱来的孤独感，个人小学初中的好奇与喜爱&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h3&gt;3.为什么学cs、ai痛苦&lt;a href=&quot;#3为什么学csai痛苦&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;大一却陷入了痛苦和内耗，一点都不喜欢，只想去更稳定平凡的职业，如父亲所说兴趣变成职业的痛苦和无休止竞争的自我怀疑，自己革了自己的命的痛苦感，当代码可以被生成，我感觉自己的生命和技术就像一个llm甚至还不如，我把自我的价值变成了与机器的比较和物化，精神极度痛苦&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h3&gt;4.为什么继续学？&lt;a href=&quot;#4为什么继续学&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;给小时候的自己圆梦，做点热爱的事情，
+世界在崩塌中新生，在混乱中重组，在绝望中诞生希望，在自我生命里发掘意义。
+我的存在不是ai能够取代的，当我决定活下去，走下去，&lt;/p&gt;&lt;p&gt;我，终于尝试从痛苦中走出来，从一切冗杂无序毫无意义的内耗里，逐步想要活下来，活出我自己的样子和真正问心无愧的人生。&lt;/p&gt;&lt;/section&gt;</content:encoded></item><item><title>Tilelang学习笔记</title><link>https://jiheweihuan.github.io/posts/tilelang/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/tilelang/</guid><description>tilelang学习的知识点，踩坑，注意点</description><pubDate>Fri, 17 Jul 2026 00:00:00 GMT</pubDate><content:encoded>&lt;ol&gt;
+&lt;li&gt;使用T.if_then_else(bool_condition,val_true,val_false) 而不是if_else&lt;/li&gt;
+&lt;li&gt;先with T.Kernel(xblocks,yblocks,threads=  ) as (x_offset,y_offset):
+后for (i,j) in T.parellel(x_block_N,y_block_N):&lt;/li&gt;
+&lt;li&gt;global mem-&amp;gt;shared_mem-&amp;gt;register:
+-&amp;gt;alloc_shared(shape,dtype)-&amp;gt;alloc_fragment(shape,dtype)&lt;/li&gt;
+&lt;li&gt;FP8有两种格式：E4M3 E5M2
+在 FP8（8-bit Floating Point）里：
+E​ 的全称是 Exponent（指数位，用来控制数值的动态范围）。
+M​ 的全称是 Mantissa（尾数/有效数字位，用来控制数值的精度）；在浮点格式中也常称为 Significand。&lt;/li&gt;
+&lt;li&gt;&lt;/li&gt;
+&lt;/ol&gt;</content:encoded></item><item><title>沐曦GPU尝试使用遇到的问题</title><link>https://jiheweihuan.github.io/posts/mxgpu/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/mxgpu/</guid><description>尝试沐曦GPU踩坑到放弃</description><pubDate>Fri, 05 Jun 2026 00:00:00 GMT</pubDate><content:encoded>&lt;section&gt;&lt;h5&gt;1.github clone换源&lt;a href=&quot;#1github-clone换源&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h5&gt;&lt;section&gt;&lt;h6&gt;①一键换源&lt;a href=&quot;#一键换源&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h6&gt;&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;Terminal window&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;1&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;git&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;config&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;--global&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;url.&quot;https://gh-proxy.org/https://github.com/&quot;.insteadOf&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;&quot;https://gitclone.com/&quot;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/section&gt;&lt;section&gt;&lt;h6&gt;②查看配置&lt;a href=&quot;#查看配置&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h6&gt;&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;Terminal window&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;1&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;vim&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;~/.gitconfig&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/section&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h5&gt;2.揭榜挂帅的赛题baseline&lt;a href=&quot;#2揭榜挂帅的赛题baseline&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h5&gt;&lt;p&gt;&lt;a href=&quot;https://www.gitlink.org.cn/metax-maca/op_optimization/tree/master/%E5%9F%BA%E4%BA%8E%E5%9B%BD%E4%BA%A7%E8%BD%AF%E4%BB%B6%E6%A0%88%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%8E%A8%E7%90%86%E5%89%8D%E6%B2%BF%E7%AE%97%E5%AD%90%E4%BC%98%E5%8C%96/race_tests_run_guide%E5%9F%BA%E4%BA%8Etilelang%E7%AE%97%E5%AD%90sample%E8%B7%91%E9%80%9A%E6%B5%8B%E8%AF%95.md#41%20%E7%AE%97%E5%AD%90%E7%AE%80%E4%BB%8B&quot; target=&quot;_blank&quot;&gt;基于国产软件栈大模型推理前沿算子优化/race_tests_run_guide基于tilelang算子sample跑通测试.md-MetaX-MACA/揭榜挂帅-沐曦赛题&lt;/a&gt;&lt;/p&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h5&gt;3.conda要激活py312&lt;a href=&quot;#3conda要激活py312&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h5&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h5&gt;4.问题在maca版本不对，pytorch版本不对，两个都要官网重下，解压，安装&lt;a href=&quot;#4问题在maca版本不对pytorch版本不对两个都要官网重下解压安装&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h5&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h5&gt;&lt;/h5&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h5&gt;&lt;a href=&quot;#-1&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h5&gt;&lt;/section&gt;
-&lt;section&gt;&lt;h5&gt;5.最后还是换了官方镜像，摆烂了&lt;a href=&quot;#5最后还是换了官方镜像摆烂了&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h5&gt;&lt;/section&gt;</content:encoded></item><item><title>firefly的文章头模板</title><link>https://jiheweihuan.github.io/posts/template/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/template/</guid><description>Nothing</description><pubDate>Fri, 05 Jun 2026 00:00:00 GMT</pubDate><content:encoded/></item><item><title>Blog推送Github仓库常用命令</title><link>https://jiheweihuan.github.io/posts/gitcommand/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/gitcommand/</guid><description>如何在astro框架下推送dist</description><pubDate>Sat, 25 Apr 2026 00:00:00 GMT</pubDate><content:encoded>&lt;section&gt;&lt;h1&gt;Blog推送Github仓库常用命令&lt;a href=&quot;#blog推送github仓库常用命令&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h1&gt;&lt;section&gt;&lt;h3&gt;0.构建/dist&lt;a href=&quot;#0构建dist&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;Terminal window&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;1&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;pnpm&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;build&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/section&gt;&lt;section&gt;&lt;h3&gt;1.在/dist新建仓库+commit&lt;a href=&quot;#1在dist新建仓库commit&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;Terminal window&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;1&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;git&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;init&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;2&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;git&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;add&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;3&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;git&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;commit&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-m&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;&quot;xxx&quot;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/section&gt;&lt;section&gt;&lt;h3&gt;2.链接远程仓库+push&lt;a href=&quot;#2链接远程仓库push&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;Terminal window&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;1&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;#如果原本已经链接过远程仓库，要先清除绑定&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;2&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;#git remote remove origin&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;3&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;git&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;remote&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;add&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;origin&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;git@github.com:{your_git_name}/{your_repo_name}.git&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;4&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;#这里使用ssh，因为国内网络环境，http容易被rst阻断&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;5&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;git&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;push&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-f&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;origin&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;master&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;6&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;#我用的是master分支，看你用的github pages选择的发布分支名替换&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/section&gt;&lt;/section&gt;</content:encoded></item><item><title>Mermaid 图表测试</title><link>https://jiheweihuan.github.io/posts/mermaid-test/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/mermaid-test/</guid><description>博客中的Mermaid图表渲染功能测试。</description><pubDate>Fri, 20 Mar 2026 00:00:00 GMT</pubDate><content:encoded>&lt;section&gt;&lt;h1&gt;Mermaid 图表测试&lt;a href=&quot;#mermaid-图表测试&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h1&gt;&lt;p&gt;本文测试博客中的 Mermaid 图表渲染功能。&lt;/p&gt;&lt;section&gt;&lt;h2&gt;流程图示例&lt;a href=&quot;#流程图示例&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;graph TD
+&lt;section&gt;&lt;h5&gt;5.最后还是换了官方镜像，摆烂了&lt;a href=&quot;#5最后还是换了官方镜像摆烂了&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h5&gt;&lt;/section&gt;</content:encoded></item><item><title>从训练营用ai写不熟悉的代码的教训</title><link>https://jiheweihuan.github.io/posts/sjtu-hw-cann-train/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/sjtu-hw-cann-train/</guid><pubDate>Fri, 05 Jun 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;1.HCCL-huawei collective communication language
+AlltoAll:
+AllReduece
+AllGather
+ReduceScatter
+2.RIng ,Tree
+step
+3.Mesh Algo
+Full-mesh
+steps:1
+4.Halving-Doubling Algo
+Fat-Tree
+communicate steps(n)&lt;/p&gt;
+&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;1&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;example:&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;2&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;span&gt;  &lt;/span&gt;&lt;/span&gt;&lt;span&gt;reducescatter: more with near&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;</content:encoded></item><item><title>firefly的文章头模板</title><link>https://jiheweihuan.github.io/posts/template/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/template/</guid><description>Nothing</description><pubDate>Fri, 05 Jun 2026 00:00:00 GMT</pubDate><content:encoded/></item><item><title>Blog推送Github仓库常用命令</title><link>https://jiheweihuan.github.io/posts/gitcommand/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/gitcommand/</guid><description>如何在astro框架下推送dist</description><pubDate>Sat, 25 Apr 2026 00:00:00 GMT</pubDate><content:encoded>&lt;section&gt;&lt;h1&gt;Blog推送Github仓库常用命令&lt;a href=&quot;#blog推送github仓库常用命令&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h1&gt;&lt;section&gt;&lt;h3&gt;0.构建/dist&lt;a href=&quot;#0构建dist&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;Terminal window&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;1&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;pnpm&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;build&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/section&gt;&lt;section&gt;&lt;h3&gt;1.在/dist新建仓库+commit&lt;a href=&quot;#1在dist新建仓库commit&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;Terminal window&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;1&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;git&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;init&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;2&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;git&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;add&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;3&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;git&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;commit&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-m&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;&quot;xxx&quot;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/section&gt;&lt;section&gt;&lt;h3&gt;2.链接远程仓库+push&lt;a href=&quot;#2链接远程仓库push&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;Terminal window&lt;/span&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;1&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;#如果原本已经链接过远程仓库，要先清除绑定&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;2&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;#git remote remove origin&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;3&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;git&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;remote&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;add&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;origin&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;git@github.com:{your_git_name}/{your_repo_name}.git&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;4&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;#这里使用ssh，因为国内网络环境，http容易被rst阻断&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;5&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;git&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;push&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;-f&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;origin&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;master&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;6&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;#我用的是master分支，看你用的github pages选择的发布分支名替换&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/section&gt;&lt;/section&gt;</content:encoded></item><item><title>Mermaid 图表测试</title><link>https://jiheweihuan.github.io/posts/mermaid-test/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/mermaid-test/</guid><description>博客中的Mermaid图表渲染功能测试。</description><pubDate>Fri, 20 Mar 2026 00:00:00 GMT</pubDate><content:encoded>&lt;section&gt;&lt;h1&gt;Mermaid 图表测试&lt;a href=&quot;#mermaid-图表测试&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h1&gt;&lt;p&gt;本文测试博客中的 Mermaid 图表渲染功能。&lt;/p&gt;&lt;section&gt;&lt;h2&gt;流程图示例&lt;a href=&quot;#流程图示例&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;graph TD
     A[开始] --&amp;gt; B{是否登录?}
     B --&amp;gt;|是| C[进入主页]
     B --&amp;gt;|否| D[跳转到登录页]
