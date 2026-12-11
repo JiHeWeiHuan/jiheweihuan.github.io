@@ -153,6 +153,22 @@
   const snowModeLabel = document.getElementById('snow-mode-label');
   const musicToggleBtn = document.getElementById('music-toggle-btn');
   const musicModeLabel = document.getElementById('music-mode-label');
+  const magicBurstBtn = document.getElementById('magic-burst-btn');
+  const customToInput = document.getElementById('custom-to-input');
+  const wishForm = document.getElementById('wish-form');
+  const wishInput = document.getElementById('wish-input');
+  const wishWallOpenBtn = document.getElementById('wish-wall-open-btn');
+  const wishWallModal = document.getElementById('wish-wall-modal');
+  const wishWallCloseBtn = document.getElementById('wish-wall-close-btn');
+  const wishWallList = document.getElementById('wish-wall-list');
+  const wishWallEmpty = document.getElementById('wish-wall-empty');
+  const chatOpenBtn = document.getElementById('chat-open-btn');
+  const chatModal = document.getElementById('chat-modal');
+  const chatCloseBtn = document.getElementById('chat-close-btn');
+  const chatNickInput = document.getElementById('chat-nick-input');
+  const chatMessagesEl = document.getElementById('chat-messages');
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-input');
   const lightsToggleBtn = document.getElementById('lights-toggle-btn');
   const treeLights = document.getElementById('tree-lights');
   const ornamentTip = document.getElementById('ornament-tip');
@@ -397,7 +413,7 @@
      5. Web Audio API Cozy Christmas Music Box & Ornament Chimes
      ======================================================================== */
   let audioCtx = null;
-  let isMusicPlaying = false;
+  let isMusicPlaying = true;
   let melodyTimer = null;
   let noteStep = 0;
 
@@ -443,11 +459,29 @@
 
   function stepMelody() {
     if (!isMusicPlaying) return;
-    const [freq, beats] = MELODY[noteStep % MELODY.length];
-    playChime(freq, beats * 0.48, 0.075);
-    noteStep++;
-    melodyTimer = setTimeout(stepMelody, beats * 380);
+    if (audioCtx && audioCtx.state === 'running') {
+      const [freq, beats] = MELODY[noteStep % MELODY.length];
+      playChime(freq, beats * 0.48, 0.075);
+      noteStep++;
+      melodyTimer = setTimeout(stepMelody, beats * 380);
+    } else {
+      melodyTimer = setTimeout(stepMelody, 400);
+    }
   }
+
+  // Try starting music box immediately; if browser blocks autoplay, unlock on first user gesture
+  ensureAudio();
+  stepMelody();
+  const unlockAudioOnFirstGesture = () => {
+    ensureAudio();
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    window.removeEventListener('pointerdown', unlockAudioOnFirstGesture);
+    window.removeEventListener('keydown', unlockAudioOnFirstGesture);
+  };
+  window.addEventListener('pointerdown', unlockAudioOnFirstGesture, { once: true });
+  window.addEventListener('keydown', unlockAudioOnFirstGesture, { once: true });
 
   musicToggleBtn.addEventListener('click', () => {
     isMusicPlaying = !isMusicPlaying;
@@ -524,12 +558,292 @@
     }
   });
 
-  hugBtn.addEventListener('click', (e) => {
+  // Cross-user & cross-session Hug Counter via CounterAPI (with localStorage fallback)
+  const HUG_API_BASE = 'https://api.counterapi.dev/v1/mtf-pastel-xmas-2026/hugs';
+  try {
+    const localHug = parseInt(localStorage.getItem('mtf_xmas_hugs') || '12', 10);
+    if (!Number.isNaN(localHug)) {
+      hugCount = localHug;
+      hugCountEl.textContent = String(hugCount);
+    }
+  } catch {
+    // ignore
+  }
+
+  fetch(HUG_API_BASE)
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data && typeof data.count === 'number') {
+        hugCount = data.count;
+        hugCountEl.textContent = String(hugCount);
+      }
+    })
+    .catch(() => {
+      // offline fallback already shown
+    });
+
+  hugBtn.addEventListener('click', () => {
     hugCount += 1;
     hugCountEl.textContent = String(hugCount);
+    try {
+      localStorage.setItem('mtf_xmas_hugs', String(hugCount));
+    } catch {
+      // ignore
+    }
     const rect = hugBtn.getBoundingClientRect();
     spawnBurst(rect.left + rect.width / 2, rect.top, 14);
     playChime(783.99, 0.3, 0.05);
+
+    fetch(`${HUG_API_BASE}/up`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.count === 'number') {
+          hugCount = data.count;
+          hugCountEl.textContent = String(hugCount);
+        }
+      })
+      .catch(() => {
+        // keep optimistic count
+      });
+  });
+
+  // Custom Recipient ("To: ...")
+  function formatBlessingNote(rawNote) {
+    const customName = customToInput.value.trim();
+    if (!customName) return rawNote;
+    return rawNote.replace(/^To:\s*[^·]+/, `To: ${customName} `);
+  }
+
+  customToInput.addEventListener('input', () => {
+    blessingNote.textContent = formatBlessingNote(currentBlessing.note);
+  });
+
+  // Magic Fireworks Button
+  magicBurstBtn.addEventListener('click', () => {
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+      setTimeout(() => playChime(freq, 0.45, 0.06), i * 85);
+    });
+    for (let i = 0; i < 4; i++) {
+      setTimeout(() => {
+        spawnBurst(width * (0.2 + Math.random() * 0.6), height * (0.2 + Math.random() * 0.4), 22);
+      }, i * 140);
+    }
+    showToast('粉蓝圣诞魔法已释放！');
+  });
+
+  // Supabase Community Wish Wall
+  const SUPABASE_URL = 'https://scmiolttxdilpsmyksnz.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_0ECTEhPDbyMqwE2PaN-fgg_0uszOfKP';
+
+  async function submitWishToSupabase(content) {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/wishes`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({ content })
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async function loadWishWall() {
+    wishWallList.innerHTML = '';
+    wishWallEmpty.hidden = true;
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/wishes?select=id,content,created_at&order=created_at.desc&limit=50`,
+        {
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        }
+      );
+      if (!res.ok) throw new Error('fetch failed');
+      const rows = await res.json();
+      if (!Array.isArray(rows) || rows.length === 0) {
+        wishWallEmpty.hidden = false;
+        return;
+      }
+      rows.forEach((row) => {
+        const li = document.createElement('li');
+        li.className = 'saved-item';
+        const span = document.createElement('span');
+        span.textContent = row.content;
+        const time = document.createElement('span');
+        time.className = 'wish-wall-meta';
+        const d = new Date(row.created_at);
+        time.textContent = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        li.appendChild(span);
+        li.appendChild(time);
+        wishWallList.appendChild(li);
+      });
+    } catch {
+      wishWallEmpty.textContent = '星愿墙加载失败，请确认已在 Supabase 执行建表 SQL 哦！';
+      wishWallEmpty.hidden = false;
+    }
+  }
+
+  wishWallOpenBtn.addEventListener('click', () => {
+    wishWallModal.hidden = false;
+    loadWishWall();
+  });
+
+  wishWallCloseBtn.addEventListener('click', () => {
+    wishWallModal.hidden = true;
+  });
+
+  wishWallModal.addEventListener('click', (e) => {
+    if (e.target === wishWallModal) wishWallModal.hidden = true;
+  });
+
+  // ========================================================================
+  // Real-time Public Chat (Supabase Realtime + REST)
+  // ========================================================================
+  const DEFAULT_NICKS = ['草莓雪团', '蓝莓糖果', '粉蓝小星星', '棉花糖兔', '樱花布丁'];
+  let myNick = DEFAULT_NICKS[Math.floor(Math.random() * DEFAULT_NICKS.length)];
+  try {
+    const savedNick = localStorage.getItem('mtf_xmas_nick');
+    if (savedNick) myNick = savedNick;
+  } catch {
+    // ignore
+  }
+  chatNickInput.value = myNick;
+  chatNickInput.addEventListener('input', () => {
+    myNick = chatNickInput.value.trim() || '匿名小可爱';
+    try {
+      localStorage.setItem('mtf_xmas_nick', myNick);
+    } catch {
+      // ignore
+    }
+  });
+
+  const sbClient = window.supabase
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+  let chatSubscribed = false;
+  const renderedMsgIds = new Set();
+
+  function appendChatMessage(msg) {
+    if (!msg || (msg.id && renderedMsgIds.has(msg.id))) return;
+    if (msg.id) renderedMsgIds.add(msg.id);
+
+    const li = document.createElement('li');
+    li.className = 'chat-msg' + (msg.nickname === myNick ? ' is-mine' : '');
+
+    const head = document.createElement('div');
+    head.className = 'chat-msg-head';
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = msg.nickname || '匿名小可爱';
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'chat-msg-time';
+    const d = msg.created_at ? new Date(msg.created_at) : new Date();
+    timeSpan.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    head.appendChild(nameSpan);
+    head.appendChild(timeSpan);
+
+    const body = document.createElement('div');
+    body.className = 'chat-msg-body';
+    body.textContent = msg.content;
+
+    li.appendChild(head);
+    li.appendChild(body);
+    chatMessagesEl.appendChild(li);
+    chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+  }
+
+  async function loadChatMessages() {
+    if (!sbClient) return;
+    const { data, error } = await sbClient
+      .from('chat_messages')
+      .select('id,nickname,content,created_at')
+      .order('created_at', { ascending: true })
+      .limit(50);
+
+    if (error) {
+      chatMessagesEl.innerHTML = '<li class="saved-empty">聊天室暂未就绪，请先在 Supabase 执行 chat_messages 建表 SQL 哦！</li>';
+      return;
+    }
+    chatMessagesEl.innerHTML = '';
+    renderedMsgIds.clear();
+    if (!data || data.length === 0) {
+      chatMessagesEl.innerHTML = '<li class="saved-empty">还没有人说话，快来发第一条圣诞问候吧～</li>';
+      return;
+    }
+    data.forEach(appendChatMessage);
+  }
+
+  function ensureChatRealtime() {
+    if (!sbClient || chatSubscribed) return;
+    chatSubscribed = true;
+    sbClient
+      .channel('public:chat_messages')
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'chat_messages' },
+        (payload) => {
+          const emptyTip = chatMessagesEl.querySelector('.saved-empty');
+          if (emptyTip) emptyTip.remove();
+          appendChatMessage(payload.new);
+        }
+      )
+      .subscribe();
+  }
+
+  chatOpenBtn.addEventListener('click', () => {
+    chatModal.hidden = false;
+    loadChatMessages();
+    ensureChatRealtime();
+  });
+
+  chatCloseBtn.addEventListener('click', () => {
+    chatModal.hidden = true;
+  });
+
+  chatModal.addEventListener('click', (e) => {
+    if (e.target === chatModal) chatModal.hidden = true;
+  });
+
+  chatForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const content = chatInput.value.trim();
+    if (!content || !sbClient) return;
+    chatInput.value = '';
+    const { error } = await sbClient
+      .from('chat_messages')
+      .insert([{ nickname: myNick, content }]);
+    if (error) {
+      showToast('发送失败，请确认已在 Supabase 建好 chat_messages 表');
+    } else {
+      playChime(783.99, 0.25, 0.04);
+    }
+  });
+
+  // Floating Wish Lantern
+  wishForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = wishInput.value.trim();
+    if (!text) return;
+    const lantern = document.createElement('div');
+    lantern.className = 'floating-wish-lantern';
+    lantern.textContent = `★ ${text}`;
+    lantern.style.left = `${20 + Math.random() * 60}%`;
+    lantern.style.bottom = '80px';
+    document.body.appendChild(lantern);
+    playChime(880, 0.5, 0.06);
+    spawnBurst(width / 2, height - 100, 18);
+    wishInput.value = '';
+    setTimeout(() => lantern.remove(), 4300);
+
+    const saved = await submitWishToSupabase(text);
+    showToast(saved ? '星愿已飞向夜空，并收入全网星愿墙！' : '星愿已飞向夜空（暂未连接到星愿墙）');
   });
 
   function saveFavoritesToStorage() {

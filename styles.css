@@ -998,3 +998,233 @@ button:focus-visible,
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Custom Recipient Row & Wish Lantern Bar
+   ========================================================================== */
+.custom-to-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.custom-to-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.custom-to-input {
+  flex: 1;
+  min-width: 140px;
+  max-width: 220px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.9);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-to-input:focus {
+  border-color: var(--aqua);
+  box-shadow: 0 0 0 3px rgba(116, 228, 238, 0.28);
+}
+
+.wish-bar-window {
+  margin-top: 20px;
+  padding: 16px 22px;
+}
+
+.wish-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.wish-bar-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.wish-form {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  gap: 10px;
+}
+
+.wish-input {
+  flex: 1;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  border: 1.2px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.85);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+}
+
+.wish-input:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(255, 143, 180, 0.25);
+}
+
+.wish-submit-btn {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(135deg, var(--pink) 0%, var(--blush) 100%);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(255, 143, 180, 0.35);
+  transition: transform 0.25s var(--spring);
+}
+
+.wish-submit-btn:hover {
+  transform: translateY(-1px);
+}
+
+.wish-submit-btn:active {
+  transform: scale(0.96);
+}
+
+/* Floating Wish Lantern */
+.floating-wish-lantern {
+  position: fixed;
+  z-index: 35;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(135deg, rgba(255, 199, 221, 0.92), rgba(169, 220, 255, 0.92));
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 10px 26px rgba(132, 162, 214, 0.28);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 800;
+  pointer-events: none;
+  animation: lanternFloatUp 4.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes lanternFloatUp {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.85); }
+  12% { opacity: 1; transform: translate(-50%, -20px) scale(1); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -65vh) scale(0.95); }
+}
+
+.wish-wall-btn {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.2px solid rgba(169, 220, 255, 0.9);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform 0.25s var(--spring), background-color 0.2s ease;
+}
+
+.wish-wall-btn:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+}
+
+.wish-wall-meta {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Real-time Public Chat Sheet
+   ========================================================================== */
+.chat-sheet {
+  max-width: 540px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-nick-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-messages {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  height: 270px;
+  overflow-y: auto;
+  border-radius: var(--r-trinket);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-msg {
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(169, 220, 255, 0.6);
+  box-shadow: 0 3px 10px rgba(132, 162, 214, 0.08);
+}
+
+.chat-msg.is-mine {
+  background: linear-gradient(135deg, rgba(255, 227, 238, 0.9), rgba(229, 244, 255, 0.9));
+  border-color: rgba(255, 199, 221, 0.9);
+}
+
+.chat-msg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--coral);
+}
+
+.chat-msg.is-mine .chat-msg-head {
+  color: var(--ink);
+}
+
+.chat-msg-time {
+  font-weight: 600;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.chat-msg-body {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.chat-form {
+  display: flex;
+  gap: 10px;
+}

@@ -42,13 +42,27 @@
         <span id="snow-mode-label">飘雪</span>
       </button>
 
-      <button id="music-toggle-btn" class="icon-chip" type="button" title="播放圣诞八音盒">
+      <button id="music-toggle-btn" class="icon-chip is-active" type="button" title="播放圣诞八音盒">
         <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 18V5l12-2v13"/>
           <circle cx="6" cy="18" r="3"/>
           <circle cx="18" cy="16" r="3"/>
         </svg>
-        <span id="music-mode-label">八音盒</span>
+        <span id="music-mode-label">播放中</span>
+      </button>
+
+      <button id="magic-burst-btn" class="icon-chip" type="button" title="释放粉蓝圣诞烟花">
+        <svg class="ui-icon icon-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+        </svg>
+        <span>魔法烟花</span>
+      </button>
+
+      <button id="chat-open-btn" class="icon-chip" type="button" title="打开粉蓝圣诞公共聊天室">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>聊天室</span>
       </button>
 
       <button id="saved-open-btn" class="icon-chip" type="button" title="打开心愿收藏夹">
@@ -128,6 +142,10 @@
           <p class="blessing-note" id="blessing-note">
             To: 可爱的你 · 记得多喝温水，注意保暖哦
           </p>
+          <div class="custom-to-row">
+            <label for="custom-to-input" class="custom-to-label">定制收件人：</label>
+            <input id="custom-to-input" class="custom-to-input" type="text" maxlength="16" placeholder="输入你或闺蜜的名字..." />
+          </div>
         </div>
 
         <!-- Card Actions (Single Aqua Capsule CTA + Secondary Pill) -->
@@ -300,6 +318,18 @@
         </div>
       </aside>
     </div>
+
+    <!-- Floating iOS Liquid Glass Wish Lantern Bar -->
+    <section class="liquid-glass-window wish-bar-window" aria-label="放飞圣诞星愿">
+      <div class="wish-bar-inner">
+        <span class="wish-bar-title">写下圣诞小愿望，放飞粉蓝星愿灯</span>
+        <form id="wish-form" class="wish-form">
+          <input id="wish-input" class="wish-input" type="text" maxlength="40" placeholder="例如：希望新的一年每天都漂漂亮亮、顺顺利利～" required />
+          <button class="wish-submit-btn" type="submit">放飞星愿</button>
+          <button id="wish-wall-open-btn" class="wish-wall-btn" type="button">星愿墙</button>
+        </form>
+      </div>
+    </section>
   </main>
 
   <!-- iOS Liquid Glass Modal: Mystery Gift Lucky Charm -->
@@ -338,9 +368,53 @@
     </div>
   </div>
 
+  <!-- iOS Liquid Glass Modal: Community Wish Wall -->
+  <div id="wish-wall-modal" class="glass-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="wish-wall-title">
+    <div class="liquid-glass-sheet saved-sheet">
+      <button id="wish-wall-close-btn" class="sheet-close-btn" type="button" aria-label="关闭">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="sheet-charm-pill">全网实时聚合</div>
+      <h2 id="wish-wall-title" class="sheet-title">粉蓝圣诞星愿墙</h2>
+      <p class="sheet-subtitle">来自五湖四海姐妹们的温柔心愿，愿每一份美好都如期而至</p>
+      <ul id="wish-wall-list" class="saved-list"></ul>
+      <p id="wish-wall-empty" class="saved-empty" hidden>
+        星愿墙暂时还是空的，快来放飞第一盏粉蓝星愿灯吧！
+      </p>
+    </div>
+  </div>
+
+  <!-- iOS Liquid Glass Modal: Real-time Public Chat -->
+  <div id="chat-modal" class="glass-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="chat-modal-title">
+    <div class="liquid-glass-sheet chat-sheet">
+      <button id="chat-close-btn" class="sheet-close-btn" type="button" aria-label="关闭">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="sheet-charm-pill">实时同步 · 粉蓝茶话会</div>
+      <h2 id="chat-modal-title" class="sheet-title">圣诞公共聊天室</h2>
+
+      <div class="chat-nick-row">
+        <label for="chat-nick-input" class="custom-to-label">我的昵称：</label>
+        <input id="chat-nick-input" class="custom-to-input" type="text" maxlength="12" placeholder="输入可爱昵称..." />
+      </div>
+
+      <ul id="chat-messages" class="chat-messages" aria-live="polite"></ul>
+
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" class="wish-input" type="text" maxlength="120" placeholder="和大家说句圣诞快乐吧～" required />
+        <button class="wish-submit-btn" type="submit">发送</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Liquid Glass Toast Notification -->
   <div id="toast" class="glass-toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
 </html>
