@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雪落粉蓝夜 · 给小药娘的圣诞温柔祝福</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Nunito:wght@500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Pastel Aurora Background (Glass Trinket Palette: Sky -> Lilac -> Blush -> White) -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-bloom bloom-sky"></div>
+    <div class="aurora-bloom bloom-blush"></div>
+    <div class="aurora-bloom bloom-butter"></div>
+  </div>
+
+  <!-- Dynamic Snowfall & Sparkle Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating iOS Liquid Glass Top Bar -->
+  <header class="top-glass-bar" role="banner">
+    <div class="glass-pill brand-pill">
+      <span class="trans-ribbon" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </span>
+      <span class="brand-name">Snowy Trinket</span>
+      <span class="brand-badge">12.25</span>
+    </div>
+
+    <nav class="glass-pill controls-pill" aria-label="氛围控制">
+      <button id="snow-toggle-btn" class="icon-chip" type="button" title="切换雪花密度">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+        </svg>
+        <span id="snow-mode-label">飘雪</span>
+      </button>
+
+      <button id="music-toggle-btn" class="icon-chip" type="button" title="播放圣诞八音盒">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+        <span id="music-mode-label">八音盒</span>
+      </button>
+
+      <button id="saved-open-btn" class="icon-chip" type="button" title="打开心愿收藏夹">
+        <svg class="ui-icon icon-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+        </svg>
+        <span>收藏</span>
+        <span id="saved-count" class="count-badge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage-container">
+    <!-- Hero Section -->
+    <section class="hero-header">
+      <div class="glass-trinket-row" aria-hidden="true">
+        <div class="trinket-orb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </div>
+        <div class="trinket-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span>Merry &amp; Bright</span>
+        </div>
+        <div class="trinket-orb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="hero-title">
+        愿这个圣诞，世界对你<span class="marker-highlight">温柔以待</span>
+      </h1>
+      <p class="hero-subtitle">
+        粉蓝白交织的冬夜糖霜里，每一片雪花都在祝你成为更闪耀、更自在的自己
+      </p>
+    </section>
+
+    <!-- Main Interactive Grid -->
+    <div class="bento-stage">
+      <!-- Left Column: Liquid Glass Blessing Card -->
+      <section class="liquid-glass-window blessing-window" aria-label="圣诞祝福卡片">
+        <div class="window-header">
+          <div class="window-dots" aria-hidden="true">
+            <span class="dot dot-pink"></span>
+            <span class="dot dot-blue"></span>
+            <span class="dot dot-white"></span>
+          </div>
+          <span class="window-tag" id="blessing-category-tag">温柔抱抱</span>
+          <button id="fav-btn" class="ghost-icon-btn" type="button" aria-label="收藏这句祝福" title="收藏这句祝福">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="category-chips" role="tablist" aria-label="祝福主题分类">
+          <button class="cat-chip active" data-cat="all" role="tab" aria-selected="true" type="button">全部魔法</button>
+          <button class="cat-chip" data-cat="gentle" role="tab" aria-selected="false" type="button">温柔抱抱</button>
+          <button class="cat-chip" data-cat="glow" role="tab" aria-selected="false" type="button">变美闪耀</button>
+          <button class="cat-chip" data-cat="cozy" role="tab" aria-selected="false" type="button">冬日暖意</button>
+          <button class="cat-chip" data-cat="daily" role="tab" aria-selected="false" type="button">日常顺遂</button>
+        </div>
+
+        <!-- Blessing Content -->
+        <div class="blessing-body" id="blessing-card-body">
+          <div class="blessing-quote-mark" aria-hidden="true">“</div>
+          <p class="blessing-text" id="blessing-text">
+            圣诞老人把粉色的晚霞、蓝色的晴空和纯白的初雪都装进了你的袜子里——愿你每天照镜子时，都能看到那个越来越喜欢、越来越发光的自己。
+          </p>
+          <p class="blessing-note" id="blessing-note">
+            To: 可爱的你 · 记得多喝温水，注意保暖哦
+          </p>
+        </div>
+
+        <!-- Card Actions (Single Aqua Capsule CTA + Secondary Pill) -->
+        <div class="blessing-actions">
+          <button id="next-blessing-btn" class="aqua-cta-btn" type="button">
+            <span>换一句圣诞祝福</span>
+            <svg class="cta-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </button>
+
+          <div class="secondary-actions">
+            <button id="copy-blessing-btn" class="soft-pill-btn" type="button">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+              </svg>
+              <span>复制祝福</span>
+            </button>
+            <button id="hug-btn" class="soft-pill-btn soft-pink-btn" type="button">
+              <svg class="ui-icon icon-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21a9 9 0 1 0-9-9c0 1.488.36 2.891 1 4.127L3 21l4.873-1c1.236.64 2.639 1 4.127 1Z"/>
+              </svg>
+              <span>贴贴 +<span id="hug-count">12</span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Interactive Christmas Tree & Squishy Mascot -->
+      <aside class="interactive-column">
+        <!-- Interactive Pastel Christmas Tree Window -->
+        <div class="liquid-glass-window tree-window">
+          <div class="window-header compact">
+            <span class="window-label">点亮粉蓝圣诞树</span>
+            <button id="lights-toggle-btn" class="mini-glass-toggle active" type="button">
+              星光已点亮
+            </button>
+          </div>
+
+          <div class="tree-stage">
+            <svg id="pastel-tree-svg" viewBox="0 0 280 270" class="pastel-tree-svg" role="img" aria-label="可点击挂饰的粉蓝白圣诞树">
+              <defs>
+                <linearGradient id="treeGradTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="50%" stop-color="#FFE3EE"/>
+                  <stop offset="100%" stop-color="#FFC7DD"/>
+                </linearGradient>
+                <linearGradient id="treeGradMid" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E5F4FF"/>
+                  <stop offset="55%" stop-color="#A9DCFF"/>
+                  <stop offset="100%" stop-color="#89CEFF"/>
+                </linearGradient>
+                <linearGradient id="treeGradBot" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF5F9"/>
+                  <stop offset="50%" stop-color="#FFC7DD"/>
+                  <stop offset="100%" stop-color="#FF9EC2"/>
+                </linearGradient>
+                <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="4" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Tree Trunk -->
+              <rect x="122" y="218" width="36" height="32" rx="10" fill="#F2D7C9" stroke="#FFFFFF" stroke-width="2"/>
+              <!-- Snow Base -->
+              <ellipse cx="140" cy="248" rx="76" ry="12" fill="rgba(255,255,255,0.85)"/>
+
+              <!-- Tree Layers -->
+              <path d="M140 112 C110 150, 74 185, 50 218 C46 224, 52 228, 60 228 L220 228 C228 228, 234 224, 230 218 C206 185, 170 150, 140 112 Z" fill="url(#treeGradBot)" stroke="#FFFFFF" stroke-width="2.5"/>
+              <path d="M140 72 C116 105, 88 135, 68 164 C64 170, 70 174, 78 174 L202 174 C210 174, 216 170, 212 164 C192 135, 164 105, 140 72 Z" fill="url(#treeGradMid)" stroke="#FFFFFF" stroke-width="2.5"/>
+              <path d="M140 36 C122 62, 102 88, 86 112 C82 118, 88 122, 96 122 L184 122 C192 122, 198 118, 194 112 C178 88, 158 62, 140 36 Z" fill="url(#treeGradTop)" stroke="#FFFFFF" stroke-width="2.5"/>
+
+              <!-- Fairy Lights Garland -->
+              <g id="tree-lights" class="tree-lights-on">
+                <circle cx="115" cy="96" r="4" fill="#FFE66B" filter="url(#softGlow)"/>
+                <circle cx="158" cy="104" r="4" fill="#74E4EE" filter="url(#softGlow)"/>
+                <circle cx="96" cy="148" r="4.5" fill="#FF8FB4" filter="url(#softGlow)"/>
+                <circle cx="142" cy="140" r="4" fill="#FFE66B" filter="url(#softGlow)"/>
+                <circle cx="182" cy="154" r="4.5" fill="#FFFFFF" filter="url(#softGlow)"/>
+                <circle cx="84" cy="204" r="4.5" fill="#74E4EE" filter="url(#softGlow)"/>
+                <circle cx="132" cy="196" r="4.5" fill="#FFE66B" filter="url(#softGlow)"/>
+                <circle cx="176" cy="206" r="4.5" fill="#FF8FB4" filter="url(#softGlow)"/>
+              </g>
+
+              <!-- Clickable Star Topper -->
+              <g class="ornament" data-ornament="star" tabindex="0" role="button" aria-label="点击星光树顶">
+                <path d="M140 10 L146 23 L160 25 L150 34 L152 48 L140 41 L128 48 L130 34 L120 25 L134 23 Z" fill="#FFE66B" stroke="#FFFFFF" stroke-width="2" filter="url(#softGlow)"/>
+              </g>
+
+              <!-- Clickable Ornaments -->
+              <g class="ornament" data-ornament="bow" tabindex="0" role="button" aria-label="点击粉色蝴蝶结">
+                <circle cx="140" cy="90" r="11" fill="#FF8FB4" stroke="#FFFFFF" stroke-width="2"/>
+                <path d="M133 90 L147 90 M140 83 L140 97" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <g class="ornament" data-ornament="pill" tabindex="0" role="button" aria-label="点击糖果幸运星">
+                <rect x="106" y="138" width="22" height="12" rx="6" transform="rotate(-22 117 144)" fill="#74E4EE" stroke="#FFFFFF" stroke-width="2"/>
+                <path d="M117 138 L117 150" stroke="#FFFFFF" stroke-width="1.5" transform="rotate(-22 117 144)"/>
+              </g>
+
+              <g class="ornament" data-ornament="heart" tabindex="0" role="button" aria-label="点击草莓爱心挂饰">
+                <circle cx="164" cy="146" r="11" fill="#FFFFFF" stroke="#FF8FB4" stroke-width="2"/>
+                <path d="M164 151 C164 151 157 146 157 142.5 C157 140.5 158.6 139 160.5 139 C162 139 163.2 140 164 141.2 C164.8 140 166 139 167.5 139 C169.4 139 171 140.5 171 142.5 C171 146 164 151 164 151 Z" fill="#FF4D7A"/>
+              </g>
+
+              <g class="ornament" data-ornament="bell" tabindex="0" role="button" aria-label="点击冰蓝铃铛">
+                <circle cx="110" cy="196" r="12" fill="#A9DCFF" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="110" cy="196" r="4" fill="#FFFFFF"/>
+              </g>
+
+              <g class="ornament" data-ornament="candy" tabindex="0" role="button" aria-label="点击棉花糖雪球">
+                <circle cx="158" cy="194" r="12" fill="#FFC7DD" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="158" cy="194" r="4" fill="#FFE66B"/>
+              </g>
+            </svg>
+          </div>
+
+          <p class="ornament-tip" id="ornament-tip">
+            点一点树上的小挂饰，听清脆铃声 &amp; 解锁隐藏小纸条
+          </p>
+        </div>
+
+        <!-- Bottom Mini Bento: Squishy Mascot + Mystery Gift Box -->
+        <div class="mini-widgets-row">
+          <!-- Squishy Snow-Bunny Mascot -->
+          <button id="mascot-btn" class="liquid-glass-window mascot-widget" type="button" aria-label="捏捏雪团子">
+            <div class="mascot-bubble" id="mascot-speech">捏捏我贴贴~</div>
+            <svg class="mascot-svg" viewBox="0 0 110 100" aria-hidden="true">
+              <!-- Bunny Ears -->
+              <ellipse cx="38" cy="24" rx="9" ry="20" transform="rotate(-10 38 24)" fill="#FFFFFF" stroke="#A9DCFF" stroke-width="2.5"/>
+              <ellipse cx="38" cy="25" rx="4.5" ry="12" transform="rotate(-10 38 25)" fill="#FFC7DD"/>
+              <ellipse cx="72" cy="24" rx="9" ry="20" transform="rotate(10 72 24)" fill="#FFFFFF" stroke="#A9DCFF" stroke-width="2.5"/>
+              <ellipse cx="72" cy="25" rx="4.5" ry="12" transform="rotate(10 72 25)" fill="#FFC7DD"/>
+              <!-- Round Snow Body -->
+              <ellipse cx="55" cy="62" rx="34" ry="28" fill="#FFFFFF" stroke="#FFC7DD" stroke-width="2.5"/>
+              <!-- Pastel Scarf -->
+              <path d="M27 72 Q55 82 83 72" fill="none" stroke="#74E4EE" stroke-width="7" stroke-linecap="round"/>
+              <path d="M62 76 L67 90" stroke="#A9DCFF" stroke-width="6" stroke-linecap="round"/>
+              <!-- Cute Face -->
+              <circle cx="42" cy="56" r="3.4" fill="#14202B"/>
+              <circle cx="68" cy="56" r="3.4" fill="#14202B"/>
+              <circle cx="43.2" cy="54.8" r="1.1" fill="#FFFFFF"/>
+              <circle cx="69.2" cy="54.8" r="1.1" fill="#FFFFFF"/>
+              <!-- Blush -->
+              <ellipse cx="34" cy="62" rx="5.5" ry="3.2" fill="#FF8FB4" opacity="0.65"/>
+              <ellipse cx="76" cy="62" rx="5.5" ry="3.2" fill="#FF8FB4" opacity="0.65"/>
+              <!-- Tiny Smile -->
+              <path d="M51 60 Q55 64 59 60" fill="none" stroke="#FF4D7A" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="mini-widget-title">雪团子</span>
+          </button>
+
+          <!-- Mystery Christmas Gift Box -->
+          <button id="gift-open-btn" class="liquid-glass-window gift-widget" type="button" aria-label="拆开圣诞幸运盲盒">
+            <div class="gift-badge">好运</div>
+            <svg class="gift-svg" viewBox="0 0 90 90" aria-hidden="true">
+              <rect x="18" y="34" width="54" height="40" rx="12" fill="#FFC7DD" stroke="#FFFFFF" stroke-width="2.5"/>
+              <rect x="14" y="26" width="62" height="14" rx="7" fill="#A9DCFF" stroke="#FFFFFF" stroke-width="2.5"/>
+              <rect x="40" y="26" width="10" height="48" fill="#FFFFFF" opacity="0.9"/>
+              <path d="M45 26 C35 12, 24 20, 34 26 Z" fill="#FF8FB4" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M45 26 C55 12, 66 20, 56 26 Z" fill="#74E4EE" stroke="#FFFFFF" stroke-width="2"/>
+            </svg>
+            <span class="mini-widget-title">拆圣诞盲盒</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- iOS Liquid Glass Modal: Mystery Gift Lucky Charm -->
+  <div id="gift-modal" class="glass-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
+    <div class="liquid-glass-sheet">
+      <button id="gift-close-btn" class="sheet-close-btn" type="button" aria-label="关闭">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="sheet-charm-pill" id="gift-rarity">限定粉蓝幸运签</div>
+      <h2 id="gift-modal-title" class="sheet-title">草莓牛奶好运券</h2>
+      <p id="gift-modal-desc" class="sheet-desc">
+        今天喝到的第一口热饮会格外甜，照镜子的时候也会觉得自己可爱一百分！
+      </p>
+      <button id="gift-reroll-btn" class="aqua-cta-btn compact-cta" type="button">
+        <span>再抽一个圣诞小礼物</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- iOS Liquid Glass Modal: Saved Blessings Pocket -->
+  <div id="saved-modal" class="glass-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="saved-modal-title">
+    <div class="liquid-glass-sheet saved-sheet">
+      <button id="saved-close-btn" class="sheet-close-btn" type="button" aria-label="关闭">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <h2 id="saved-modal-title" class="sheet-title">我的圣诞心愿口袋</h2>
+      <p class="sheet-subtitle">收藏的温柔句子都会保存在这里</p>
+      <ul id="saved-list" class="saved-list"></ul>
+      <p id="saved-empty" class="saved-empty">
+        口袋还是空的哦，去主卡片点亮小红心收藏喜欢的祝福吧！
+      </p>
+    </div>
+  </div>
+
+  <!-- Liquid Glass Toast Notification -->
+  <div id="toast" class="glass-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
