@@ -558,8 +558,7 @@
     }
   });
 
-  // Cross-user & cross-session Hug Counter via CounterAPI (with localStorage fallback)
-  const HUG_API_BASE = 'https://api.counterapi.dev/v1/mtf-pastel-xmas-2026/hugs';
+  // Cross-user & cross-session Hug Counter via Supabase (with localStorage fallback)
   try {
     const localHug = parseInt(localStorage.getItem('mtf_xmas_hugs') || '12', 10);
     if (!Number.isNaN(localHug)) {
@@ -570,19 +569,21 @@
     // ignore
   }
 
-  fetch(HUG_API_BASE)
-    .then((res) => (res.ok ? res.json() : null))
-    .then((data) => {
-      if (data && typeof data.count === 'number') {
-        hugCount = data.count;
-        hugCountEl.textContent = String(hugCount);
-      }
-    })
-    .catch(() => {
-      // offline fallback already shown
-    });
+  async function loadHugCount() {
+    if (!sbClient) return;
+    const { data, error } = await sbClient
+      .from('counters')
+      .select('count')
+      .eq('name', 'hugs')
+      .single();
+    if (!error && data && typeof data.count === 'number') {
+      hugCount = data.count;
+      hugCountEl.textContent = String(hugCount);
+    }
+  }
+  loadHugCount();
 
-  hugBtn.addEventListener('click', () => {
+  hugBtn.addEventListener('click', async () => {
     hugCount += 1;
     hugCountEl.textContent = String(hugCount);
     try {
@@ -594,17 +595,13 @@
     spawnBurst(rect.left + rect.width / 2, rect.top, 14);
     playChime(783.99, 0.3, 0.05);
 
-    fetch(`${HUG_API_BASE}/up`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data && typeof data.count === 'number') {
-          hugCount = data.count;
-          hugCountEl.textContent = String(hugCount);
-        }
-      })
-      .catch(() => {
-        // keep optimistic count
-      });
+    if (sbClient) {
+      const { data, error } = await sbClient.rpc('increment_counter', { counter_name: 'hugs' });
+      if (!error && typeof data === 'number') {
+        hugCount = data;
+        hugCountEl.textContent = String(hugCount);
+      }
+    }
   });
 
   // Custom Recipient ("To: ...")
