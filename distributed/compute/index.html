@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GFS 64MB 块流水线写入、MapReduce Shuffle 排序矩阵、Spark RDD 宽窄依赖与 Lineage 局部重算、Dataflow Watermark 乱序窗口、Flink 异步屏障精确一次与 Ray 动态 AI 调度。">
+  <title>05 · 大规模批流分布式计算 · 图解分布式计算</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/widgets.css">
+  <link rel="stylesheet" href="../css/reference.css">
+  <link rel="stylesheet" href="../css/dark.css">
+</head>
+<body>
+  <header class="head">
+    <div id="series-path"></div>
+    <div class="title-row">
+      <h1>大规模批流分布式计算</h1>
+      <span class="cute-tag">🌊 模块 05 · 共 6 步</span>
+    </div>
+    <p class="lead">
+      当计算横跨数千台服务器：看 GFS 如何把控制流与链式数据流解耦，一格一格算完 MapReduce Shuffle 归约、Spark RDD 免复制血统容错、乱序流 Watermark 关窗与 Flink 异步屏障精确一次快照。
+    </p>
+  </header>
+
+  <main class="work">
+    <aside class="side" aria-label="本模块步骤目录">
+      <p class="side-title">05 · 批流分布式引擎</p>
+      <p class="side-sub">共 6 步 · 点击任意步跳转</p>
+      <div class="chapters" id="chapters"></div>
+    </aside>
+
+    <div class="content">
+      <article class="stage" id="stage"></article>
+      <div class="pager">
+        <button class="btn ghost" id="prev" type="button">← 上一步</button>
+        <button class="btn" id="next" type="button">下一步 →</button>
+      </div>
+      <footer>
+        悬停页面中任意带虚线下划线的数据/文献标签可查阅论文摘要，点击直达原典 PDF · <a href="../index.html">返回分布式课程总览</a> · <a href="../../">返回几何为欢博客</a>
+      </footer>
+    </div>
+  </main>
+
+  <script src="../js/references.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/sim-engine.js"></script>
+  <script src="../js/chapters/mod5-batch-stream.js"></script>
+  <script>
+    initDistShell({ activeId: "compute", rootPrefix: "../", blogRoot: "../../" });
+    mountChapterPage(window.MOD5_CONFIG);
+  </script>
+</body>
+</html>

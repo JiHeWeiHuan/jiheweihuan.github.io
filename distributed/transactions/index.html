@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一致性哈希分片路由、两阶段提交 2PC 阻塞窗口、MVCC 写偏序异象、Google Percolator/TiDB 主锁原子提交、Spanner TrueTime 2ε 提交等待与 Calvin 确定性事务。">
+  <title>04 · 分布式事务、分片与 NewSQL · 图解分布式计算</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/widgets.css">
+  <link rel="stylesheet" href="../css/reference.css">
+  <link rel="stylesheet" href="../css/dark.css">
+</head>
+<body>
+  <header class="head">
+    <div id="series-path"></div>
+    <div class="title-row">
+      <h1>分布式事务、分片与 NewSQL</h1>
+      <span class="cute-tag">🔐 模块 04 · 共 6 步</span>
+    </div>
+    <p class="lead">
+      把海量数据切成无数分片后，跨机原子转账如何既安全又不卡死？从一致性哈希环与 2PC In-Doubt 阻塞剖析出发，一格格看懂 MVCC 写偏序、Percolator 三列族主锁与 Spanner TrueTime 原子钟魔法。
+    </p>
+  </header>
+
+  <main class="work">
+    <aside class="side" aria-label="本模块步骤目录">
+      <p class="side-title">04 · 分片与分布式事务</p>
+      <p class="side-sub">共 6 步 · 点击任意步跳转</p>
+      <div class="chapters" id="chapters"></div>
+    </aside>
+
+    <div class="content">
+      <article class="stage" id="stage"></article>
+      <div class="pager">
+        <button class="btn ghost" id="prev" type="button">← 上一步</button>
+        <button class="btn" id="next" type="button">下一步 →</button>
+      </div>
+      <footer>
+        悬停页面中任意带虚线下划线的数据/文献标签可查阅论文摘要，点击直达原典 PDF · <a href="../index.html">返回分布式课程总览</a> · <a href="../../">返回几何为欢博客</a>
+      </footer>
+    </div>
+  </main>
+
+  <script src="../js/references.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/sim-engine.js"></script>
+  <script src="../js/chapters/mod4-transactions.js"></script>
+  <script>
+    initDistShell({ activeId: "transactions", rootPrefix: "../", blogRoot: "../../" });
+    mountChapterPage(window.MOD4_CONFIG);
+  </script>
+</body>
+</html>

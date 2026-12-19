@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="大模型千卡训练怎么算？16Ψ 混合精度显存账本、Ring-AllReduce 2(N-1)/N 带宽最优环、DeepSpeed ZeRO-1/2/3、Megatron-LM 列切×行切张量并行、1F1B 流水线气泡与 H100 3D 并行拓扑。">
+  <title>06 · 大模型分布式并行计算 · 图解分布式计算</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/widgets.css">
+  <link rel="stylesheet" href="../css/reference.css">
+  <link rel="stylesheet" href="../css/dark.css">
+</head>
+<body>
+  <header class="head">
+    <div id="series-path"></div>
+    <div class="title-row">
+      <h1>大模型分布式并行计算</h1>
+      <span class="cute-tag">⚡ 模块 06 · 共 7 步</span>
+    </div>
+    <p class="lead">
+      用 16Ψ 字节公式算清 7B/70B 模型的显存账本，在 4×4 GPU 环路矩阵上一格一格走完 Ring-AllReduce、Megatron 张量并行列切×行切与集合通信原语，亲手规划千卡 H100 集群的 3D 并行拓扑。
+    </p>
+  </header>
+
+  <main class="work">
+    <aside class="side" aria-label="本模块步骤目录">
+      <p class="side-title">06 · 大模型并行计算</p>
+      <p class="side-sub">共 7 步 · 点击任意步跳转</p>
+      <div class="chapters" id="chapters"></div>
+    </aside>
+
+    <div class="content">
+      <article class="stage" id="stage"></article>
+      <div class="pager">
+        <button class="btn ghost" id="prev" type="button">← 上一步</button>
+        <button class="btn" id="next" type="button">下一步 →</button>
+      </div>
+      <footer>
+        悬停页面中任意带虚线下划线的数据/文献标签可查阅论文摘要，点击直达原典 PDF · <a href="../index.html">返回分布式课程总览</a> · <a href="../../">返回几何为欢博客</a>
+      </footer>
+    </div>
+  </main>
+
+  <script src="../js/references.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/sim-engine.js"></script>
+  <script src="../js/chapters/mod6-ai-cluster.js"></script>
+  <script>
+    initDistShell({ activeId: "llm-parallel", rootPrefix: "../", blogRoot: "../../" });
+    mountChapterPage(window.MOD6_CONFIG);
+  </script>
+</body>
+</html>

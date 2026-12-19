@@ -1,0 +1,319 @@
+/* ==========================================================================
+   Dark Theme — High-Contrast Paper Dark Mode (Synced with Firefly & NamiAI)
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e4e4e7;
+  --ink-soft: #cfcfd6;
+  --muted: #94949e;
+  --muted-light: #71717a;
+  --bg: #151518;
+  --surface: #1d1d21;
+  --surface-warm: #221f17;
+  --line: #2e2e34;
+  --line-strong: #45454e;
+  --hl: #ffe14d;
+  --hl-soft: rgba(242, 169, 0, 0.16);
+  --hl-pale: rgba(242, 169, 0, 0.10);
+  --hl-edge: #f2a900;
+}
+
+html[data-theme="dark"] body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] nav[aria-label="主导航"] {
+  background: rgba(21, 21, 24, 0.82);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] nav[aria-label="主导航"] a {
+  color: rgba(235, 235, 240, 0.82);
+}
+
+html[data-theme="dark"] nav[aria-label="主导航"] a:hover,
+html[data-theme="dark"] nav[aria-label="主导航"] a[aria-current="page"] {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] nav[aria-label="主导航"] .blog-back {
+  background: rgba(242, 169, 0, 0.15);
+  border-color: rgba(242, 169, 0, 0.38);
+  color: #fcd34d;
+}
+
+html[data-theme="dark"] .theme-toggle {
+  color: rgba(240, 240, 245, 0.85);
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .theme-toggle .i-sun {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-toggle .i-moon {
+  display: none;
+}
+
+html[data-theme="dark"] .path a {
+  background: #1c1c20;
+  border-color: #34343c;
+  color: #b8b8c2;
+}
+
+html[data-theme="dark"] .path a b {
+  background: #2a2a30;
+  color: #9e9ea8;
+}
+
+html[data-theme="dark"] .path a:hover {
+  border-color: #e4e4e7;
+  color: #fff;
+}
+
+html[data-theme="dark"] .path a[aria-current="page"] {
+  border-color: var(--hl-edge);
+  background: rgba(242, 169, 0, 0.16);
+  color: #fff;
+}
+
+html[data-theme="dark"] .path a[aria-current="page"] b {
+  background: var(--hl);
+  color: #111;
+}
+
+html[data-theme="dark"] .cute-tag {
+  background: rgba(242, 169, 0, 0.16);
+  border-color: rgba(242, 169, 0, 0.45);
+  color: #fde047;
+}
+
+html[data-theme="dark"] .side {
+  background: transparent;
+}
+
+@media (max-width: 1260px) {
+  html[data-theme="dark"] .side {
+    background: rgba(21, 21, 24, 0.92);
+  }
+}
+
+html[data-theme="dark"] .chapters button {
+  color: #b4b4be;
+}
+
+html[data-theme="dark"] .chapters button i {
+  color: #6c6c76;
+}
+
+html[data-theme="dark"] .chapters button:hover {
+  background: #222228;
+}
+
+html[data-theme="dark"] .chapters button[aria-current="step"] {
+  background: rgba(242, 169, 0, 0.15);
+  color: #fff;
+}
+
+html[data-theme="dark"] .chapters button[aria-current="step"] i {
+  color: #facc15;
+}
+
+html[data-theme="dark"] .prose code {
+  background: #26262c;
+  color: #f4f4f6;
+}
+
+html[data-theme="dark"] .rule-card {
+  background: #171c29;
+  border-color: #2b3856;
+}
+
+html[data-theme="dark"] .rule-card b {
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .rule-card.warn {
+  background: #231d13;
+  border-color: #524018;
+}
+
+html[data-theme="dark"] .rule-card.warn b {
+  color: #fcd34d;
+}
+
+html[data-theme="dark"] .read a {
+  color: #7ea6ff;
+}
+
+/* 矩阵与节点深色适配 */
+html[data-theme="dark"] .fn-tag {
+  background: #232329;
+  color: #ccc;
+}
+
+html[data-theme="dark"] .mx-rl div,
+html[data-theme="dark"] .mx-head div {
+  color: #94949e;
+}
+
+html[data-theme="dark"] .cell {
+  background: color-mix(in srgb, var(--c, #3b82f6) 19%, #1d1d22);
+  color: #ececf0;
+}
+
+html[data-theme="dark"] .cell small {
+  color: #a1a1aa;
+}
+
+html[data-theme="dark"] .cell.blank {
+  color: transparent;
+  background: color-mix(in srgb, var(--c, #3b82f6) 7%, #1a1a1f);
+}
+
+html[data-theme="dark"] .cell.blank small {
+  color: transparent;
+}
+
+html[data-theme="dark"] .cell.rel {
+  background: color-mix(in srgb, var(--c, #3b82f6) 40%, #1d1d22);
+}
+
+html[data-theme="dark"] .cell.focus {
+  background: color-mix(in srgb, var(--c, #3b82f6) 62%, #1d1d22);
+  color: #fff;
+}
+
+html[data-theme="dark"] .cell.err {
+  background: #35161c;
+  color: #fda4af;
+}
+
+html[data-theme="dark"] .cluster-stage {
+  background: linear-gradient(180deg, #1b1b20 0%, #17171b 100%);
+}
+
+html[data-theme="dark"] .node-card {
+  background: #212127;
+  border-color: #34343e;
+}
+
+html[data-theme="dark"] .node-card.leader {
+  background: #272215;
+  border-color: #d97706;
+}
+
+html[data-theme="dark"] .node-card.quorum {
+  background: #14261c;
+  border-color: #16a34a;
+}
+
+html[data-theme="dark"] .node-card.down {
+  background: #29171b;
+  border-color: #9f1239;
+}
+
+html[data-theme="dark"] .node-card.active-focus {
+  background: rgba(242, 169, 0, 0.18);
+  border-color: var(--hl-edge);
+}
+
+html[data-theme="dark"] .node-kv {
+  color: #a1a1aa;
+}
+
+html[data-theme="dark"] .msg-bus {
+  background: #1a1a1f;
+  border-color: #363640;
+}
+
+html[data-theme="dark"] .msg-pill {
+  background: #172554;
+  border-color: #1e40af;
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .msg-pill.ok {
+  background: #143020;
+  border-color: #166534;
+  color: #86efac;
+}
+
+html[data-theme="dark"] .msg-pill.drop {
+  background: #38151d;
+  border-color: #9f1239;
+  color: #fda4af;
+}
+
+html[data-theme="dark"] .msg-pill.warn {
+  background: #332711;
+  border-color: #a16207;
+  color: #fde047;
+}
+
+html[data-theme="dark"] .btn {
+  background: #e4e4e7;
+  border-color: #e4e4e7;
+  color: #111;
+}
+
+html[data-theme="dark"] .btn.ghost {
+  background: transparent;
+  color: #e4e4e7;
+  border-color: #46464f;
+}
+
+html[data-theme="dark"] .calc .hint {
+  color: #facc15;
+}
+
+html[data-theme="dark"] .metric-chip,
+html[data-theme="dark"] .mod-card,
+html[data-theme="dark"] .drawer {
+  background: #1d1d22;
+  border-color: #303038;
+}
+
+html[data-theme="dark"] .topic-pill,
+html[data-theme="dark"] .mod-enter {
+  background: #25252c;
+  border-color: #383842;
+  color: #d4d4dc;
+}
+
+html[data-theme="dark"] .drawer .close-x {
+  background: #25252c;
+  color: #e4e4e7;
+}
+
+/* 悬浮引用卡片深色模式 */
+html[data-theme="dark"] a.cite {
+  background: linear-gradient(180deg, transparent 62%, rgba(242, 169, 0, 0.24) 62%);
+  border-bottom-color: #eab308;
+}
+
+html[data-theme="dark"] a.cite sup.ref-tag {
+  background: #2d2410;
+  border-color: #a16207;
+  color: #fde047;
+}
+
+html[data-theme="dark"] .ref-popover {
+  background: rgba(29, 29, 35, 0.98);
+  border-color: #52431d;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="dark"] .ref-pop-fact {
+  color: #e5ddc5;
+}
+
+html[data-theme="dark"] .ref-pop-link {
+  color: #93c5fd;
+}

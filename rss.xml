@@ -1,4 +1,56 @@
-<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>几何为欢的云站</title><description>To be yourself</description><link>https://jiheweihuan.github.io/</link><templateTheme>Firefly</templateTheme><templateThemeVersion>6.9.4</templateThemeVersion><templateThemeUrl>https://github.com/CuteLeaf/Firefly</templateThemeUrl><lastBuildDate>2026年11月26日 18:22:32</lastBuildDate><item><title>大语言模型后训练与强化学习：一份 68 页的详细研究报告</title><link>https://jiheweihuan.github.io/posts/llm-post-training-rl/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/llm-post-training-rl/</guid><description>从策略梯度推导、PPO/DPO/GRPO 到 RLVR 与 DeepSeek-R1：一份包含完整数学推导、15 幅原理图和可运行代码的后训练研究报告，可直接在页面中阅读 PDF。</description><pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;最近把过去一段时间整理的后训练与强化学习笔记系统化成了一份完整报告：
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>几何为欢的云站</title><description>To be yourself</description><link>https://jiheweihuan.github.io/</link><templateTheme>Firefly</templateTheme><templateThemeVersion>6.9.4</templateThemeVersion><templateThemeUrl>https://github.com/CuteLeaf/Firefly</templateThemeUrl><lastBuildDate>2026年12月19日 11:42:41</lastBuildDate><item><title>图解分布式计算：把时钟、Raft 共识、Spanner 与大模型 3D 并行一格一格算清楚</title><link>https://jiheweihuan.github.io/posts/distributed-computing-lab/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/distributed-computing-lab/</guid><description>交互式分布式计算学习专题上线！6 大核心模块、38 步动态矩阵与集群状态机推演，所有数据与定理配备悬浮原典论文引用，支持直接在博客内互动或全屏沉浸学习。</description><pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;我把分布式系统与现代大模型分布式并行计算整理成了一套**「一格一格算清楚」的交互式可视化学习网站**，作为纯静态资源无缝内置在博客 &lt;code&gt;/distributed/&lt;/code&gt; 路径下（顶部导航栏 &lt;strong&gt;「分布式计算」&lt;/strong&gt; 下拉菜单亦可随时直达任一专题）。&lt;/p&gt;
+&lt;section&gt;&lt;h3&gt;✨ 交互特色与课程目录&lt;a href=&quot;#-交互特色与课程目录&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;点「播放」逐步推演，点结果里「任意一格」追根溯源&lt;/strong&gt;：无论是向量时钟合并、Raft 论文著名的 Figure 8 旧任期提交陷阱、MapReduce Shuffle 矩阵，还是 4 卡 Ring-AllReduce 梯度环与 Megatron-LM 列切 × 行切分块矩阵，都可以点击输出格直接高亮上游依赖并查看完整算式。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;事实与数据 100% 悬浮溯源&lt;/strong&gt;：页面中每一处延迟量级、集群实验数据与核心定理，鼠标悬停即可弹出原论文（SOSP / OSDI / NSDI / ATC / SC / RFC）摘要与章节核对，点击直达权威 PDF。&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;阶段&lt;/th&gt;&lt;th&gt;专题入口（点击新窗口沉浸学习）&lt;/th&gt;&lt;th&gt;核心推演内容&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;00&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/&quot;&gt;✦ 分布式计算课程总览与交互知识图谱 ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;物理世界延迟鸿沟 + 6 大阶段 38 个知识点侧滑卡片抽屉&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;01&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/time/&quot;&gt;01 · 时间、时钟与因果序 ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;石英钟漂移、NTP 四时间戳、Happens-Before、Lamport 与向量时钟、Chandy-Lamport 快照&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;02&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/replication/&quot;&gt;02 · 数据复制与一致性光谱 ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;半同步复制、GC 假死脑裂与 Fencing Token、Quorum (&lt;span&gt;&lt;span&gt;W+R&amp;gt;NW+R&amp;gt;N&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;W&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;+&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;R&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&amp;gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;N&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;)、线性一致性审判、CRDT 与 PACELC&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;03&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/consensus/&quot;&gt;03 · 共识算法：从 FLP 到 Raft ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;FLP 定理、&lt;span&gt;&lt;span&gt;2f+12f+1&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;f&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;+&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; vs &lt;span&gt;&lt;span&gt;3f+13f+1&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;3&lt;/span&gt;&lt;span&gt;f&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;+&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 推导、随机选举、日志对齐、Figure 8 提交禁令、分区愈合与快照&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;04&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/transactions/&quot;&gt;04 · 分布式事务、分片与 NewSQL ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;一致性哈希环、2PC In-Doubt 阻塞、MVCC 写偏序、Percolator 主锁、Spanner TrueTime &lt;span&gt;&lt;span&gt;2ε2\varepsilon&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;ε&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 与 Calvin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;05&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/compute/&quot;&gt;05 · 大规模批流分布式计算 ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;GFS 64MB 链式流水线、MapReduce Shuffle、Spark RDD 血统重算、Watermark 与 Flink 异步屏障、Ray&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;06&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/llm-parallel/&quot;&gt;06 · 大模型分布式并行计算 ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;span&gt;&lt;span&gt;16Ψ16\Psi&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;16Ψ&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 混合精度显存墙、Ring-AllReduce、ZeRO-1/2/3、Megatron 张量并行、1F1B 气泡率与 H100 3D 并行&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;hr /&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h3&gt;🖥️ 博客内嵌实时交互预览（可直接点击体验）&lt;a href=&quot;#️-博客内嵌实时交互预览可直接点击体验&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div&gt;
+  
+&lt;/div&gt;&lt;/section&gt;</content:encoded></item><item><title>大语言模型后训练与强化学习：一份 68 页的详细研究报告</title><link>https://jiheweihuan.github.io/posts/llm-post-training-rl/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/llm-post-training-rl/</guid><description>从策略梯度推导、PPO/DPO/GRPO 到 RLVR 与 DeepSeek-R1：一份包含完整数学推导、15 幅原理图和可运行代码的后训练研究报告，可直接在页面中阅读 PDF。</description><pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;最近把过去一段时间整理的后训练与强化学习笔记系统化成了一份完整报告：
 &lt;strong&gt;《大语言模型后训练与强化学习：对齐理论 · RLHF/RLVR 算法推导 · 推理强化 · 系统工程》&lt;/strong&gt;。
 全文 &lt;strong&gt;68 页、15 章&lt;/strong&gt;，包含从策略梯度定理到 GRPO/DAPO 的完整数学推导、
 15 幅原创 SVG 原理图，以及一个可直接运行的 GRPO 参考实现。&lt;/p&gt;

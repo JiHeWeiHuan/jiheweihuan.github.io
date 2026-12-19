@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把分布式系统拆开，一格一格算清楚：从物理时钟、向量时钟、Raft 共识、Spanner 分布式事务到 Spark/Flink 与大模型 3D 并行通信。">
+  <title>图解分布式计算 · 一格一格算清楚 · 几何为欢</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/widgets.css">
+  <link rel="stylesheet" href="./css/reference.css">
+  <link rel="stylesheet" href="./css/dark.css">
+</head>
+<body>
+  <header class="head">
+    <div id="series-path"></div>
+    <div class="title-row">
+      <h1>分布式计算是怎么运转的</h1>
+      <span class="cute-tag">🐣 6 大阶段 · 38 步交互推演</span>
+    </div>
+    <p class="lead">
+      把复杂的分布式系统拆成看得见的时钟寄存器、多数派交集、Raft 日志槽与 GPU 梯度环。点「播放」一步步演化，点结果里<b>任意一格</b>看它是怎么算出来的；把鼠标悬停在任何带下划线的数据上，即可查验原始论文与真实基准出处。
+    </p>
+  </header>
+
+  <main class="wide-wrap">
+    <div id="lat-compare" style="max-width:780px;margin:0 auto 28px">
+      <div class="rule-card">
+        <b>🌏 为什么我们需要分布式计算？先看一眼物理世界的真实延迟鸿沟：</b><br>
+        在单机 CPU 内读取 L1 缓存仅需 <span id="ref-lat-1"></span>，读取主存 DRAM 约 <code>100 ns</code>；一旦跨过网卡，同一机房内单次网络往返（RTT）跃升至 <code>500 μs (0.5 ms)</code>，而跨越太平洋/大西洋光纤往返高达 <code>150 ms</code>——相差整整 <b>8 个数量级</b>，且网络随时可能丢包、乱序与分区，机器随时可能宕机。点击下方任意知识点胶囊可预览核心要义，或直接进入各模块动手推演。
+      </div>
+    </div>
+
+    <section class="roadmap-grid" id="roadmap-grid" aria-label="六大核心课程模块"></section>
+
+    <footer style="margin:48px auto 0;max-width:780px">
+      <div>
+        课程体系对标 <span id="ref-footer-mit"></span>、<span id="ref-footer-ddia"></span>、CMU 15-440 与经典系统顶会（SOSP / OSDI / NSDI / ATC / SC）原典论文。
+      </div>
+      <div>
+        所有性能数字与定理均支持<b>鼠标悬停查阅文献摘要 + 点击直达原论文 PDF</b> · 验收规范详见 <a href="./standards.md" target="_blank"><code>standards.md</code></a> · 无缝嵌入于 <a href="../">几何为欢的云站 (Firefly Blog)</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 知识点侧滑详情抽屉 -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="知识点详情">
+    <button class="close-x" id="drawer-close" type="button" aria-label="关闭抽屉">×</button>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <script src="./js/references.js"></script>
+  <script src="./js/core.js"></script>
+  <script>
+    initDistShell({ activeId: "home", rootPrefix: "./", blogRoot: "../" });
+
+    document.getElementById("ref-lat-1").innerHTML = cite("dean-latency", "0.5–1 ns");
+    document.getElementById("ref-footer-mit").innerHTML = cite("mit-65840", "MIT 6.5840 (原 6.824)");
+    document.getElementById("ref-footer-ddia").innerHTML = cite("ddia-kleppmann", "Kleppmann《DDIA》");
+
+    const COURSE_MAP = [
+      {
+        num: "01",
+        emoji: "⏱️",
+        color: "#2563eb",
+        title: "时间、时钟与因果序",
+        steps: "共 6 步",
+        href: "./time/index.html",
+        desc: "没有全局统一时钟的世界里，如何定义「先后」？从石英钟漂移与 NTP 四时间戳，一格格算出 Lamport 逻辑时钟、向量时钟并发判定与 Chandy-Lamport 全局一致性快照。",
+        topics: [
+          { name: "物理时钟与 NTP", step: 1, what: "石英晶振存在 10–50 ppm 温漂，NTP 利用 T1~T4 四个时间戳抵消往返延迟估算偏移 θ。", learn: "掌握 δ = (T4−T1)−(T3−T2) 与 θ = [(T2−T1)+(T3−T4)]/2 及不对称路由误差边界。", ref: "ntp-rfc5905" },
+          { name: "Happens-Before 偏序", step: 2, what: "Lamport 1978 提出不依赖物理钟的事件因果偏序关系 a → b。", learn: "区分因果相关 (a → b) 与并发 (a ∥ b) 的严格数学定义。", ref: "lamport-1978" },
+          { name: "Lamport 逻辑时钟", step: 3, what: "每个节点维护单调递增标量计数器，收发消息时执行 max(本地, 消息) + 1。", learn: "理解为什么 a → b ⇒ L(a) < L(b)，但 L(a) < L(b) 不能反推因果。", ref: "lamport-1978" },
+          { name: "向量时钟并发检测", step: 4, what: "N 维整数向量 V[1..N]，逐分量取 max 合并，实现因果偏序的充要判定。", learn: "亲手点击矩阵格子比较两个向量，一眼识别并发写入冲突。", ref: "fidge-mattern-1988" },
+          { name: "Chandy-Lamport 快照", step: 5, what: "不暂停业务（No Stop-the-World），通过 FIFO 信道发送 Marker 捕获在途消息与一致割集。", learn: "看懂分布式状态与流引擎 Checkpoint 的共同祖师爷。", ref: "chandy-lamport-1985" },
+          { name: "物理延迟交互沙盘", step: 6, what: "从 L1 Cache 0.5ns 到跨洲 RTT 150ms 的真实物理约束总账本。", learn: "建立系统架构师的延迟与吞吐数量级直觉。", ref: "dean-latency" }
+        ]
+      },
+      {
+        num: "02",
+        emoji: "🌱",
+        color: "#0d9488",
+        title: "数据复制与一致性光谱",
+        steps: "共 6 步",
+        href: "./replication/index.html",
+        desc: "数据存多份是为了容错与低延迟，却引出了一致性难题。推演主从复制脑裂与 Fencing Token、无主 Quorum (W+R>N) 鸽巢交集、线性一致性、CRDT 半格收敛与 CAP/PACELC。",
+        topics: [
+          { name: "主从同步 vs 异步复制", step: 1, what: "全同步拖垮可用性，纯异步丢最新写入，工业界普遍采用半同步（Semi-sync）。", learn: "追踪写入请求在 Leader 与 Follower 间的确认时序。", ref: "ddia-kleppmann" },
+          { name: "脑裂与 Fencing Token", step: 2, what: "假死旧主（如 GC STW 暂停）苏醒后覆写存储，用单调递增令牌在存储侧拦截僵尸写入。", learn: "看清为什么仅靠租约超时无法根治脑裂。", ref: "ddia-kleppmann" },
+          { name: "Quorum 读写交集 (W+R>N)", step: 3, what: "Amazon Dynamo 无主复制核心：写成功 W 节点、读查询 R 节点，当 W+R>N 时必有交集。", learn: "滑动 N/W/R 参数，观察重叠副本与延迟/容错的权衡。", ref: "dynamo-2007" },
+          { name: "线性一致性 vs 顺序一致性", step: 4, what: "Herlihy & Wing 1990 形式化定义：在调用到响应时间窗内的原子生效点与新鲜度保证。", learn: "在时间线矩阵上找出违反线性一致性的读旧值反例。", ref: "linearizability-1990" },
+          { name: "CRDT 无冲突复制数据类型", step: 5, what: "基于交换律、结合律、幂等律的半格合并（如 G-Counter / PN-Counter / LWW），免协调强最终一致。", learn: "一格格推演多节点离线并发计数后按位 max 自动收敛。", ref: "crdt-2011" },
+          { name: "CAP 定理与 PACELC", step: 6, what: "分区时 C 与 A 不可兼得；无分区（Else）时依然面临延迟（L）与一致性（C）的日常权衡。", learn: "对号入座 Spanner (PC/EC)、Dynamo (PA/EL) 等真实系统。", ref: "pacelc-2012" }
+        ]
+      },
+      {
+        num: "03",
+        emoji: "👑",
+        color: "#d97706",
+        title: "共识算法：从 FLP 到 Raft",
+        steps: "共 7 步",
+        href: "./consensus/index.html",
+        desc: "让一群随时会宕机断网的机器像一台状态机一样行动。先厘清 FLP 不可能定理与拜占庭 3f+1 边界，再逐拍完整推演 Raft 任期选举、日志复制、Figure 8 提交陷阱与快照。",
+        topics: [
+          { name: "FLP 定理与 CFT/BFT 边界", step: 1, what: "纯异步网络下 1 节点宕机即可使确定性共识无法终止；宕机容错需 2f+1，拜占庭容错需 3f+1。", learn: "从集合交集严格算懂 2f+1 与 3f+1 的由来。", ref: "flp-1985" },
+          { name: "Raft 任期与随机超时选举", step: 2, what: "逻辑时钟 Term + 150–300ms 随机选举超时，优雅打破活锁瓜分选票。", learn: "单步播放 Follower → Candidate → Leader 完整选票流。", ref: "raft-2014" },
+          { name: "选举安全性（日志新旧比较）", step: 3, what: "Candidate 的最后一条日志必须至少与多数派一样新（先比 Term，再比 Index）才能获票。", learn: "点击选票矩阵验证为何落后节点永远选不上 Leader。", ref: "raft-2014" },
+          { name: "日志复制与 prevLog 一致性检查", step: 4, what: "AppendEntries 携带 prevLogIndex 与 prevLogTerm，归纳证明 Log Matching 性质。", learn: "观察 nextIndex 回退与冲突日志截断对齐全过程。", ref: "raft-2014" },
+          { name: "Figure 8：旧任期日志提交禁令", step: 5, what: "Raft 最微妙的安全红线：即使旧 Term 日志已复制到多数派，也绝不能直接按计数提交！", learn: "复现论文 Figure 8 覆写事故，理解必须靠当前 Term 日志间接提交。", ref: "raft-2014" },
+          { name: "网络分区愈合与脑裂防御", step: 6, what: "少数派分区中的旧 Leader 无法凑齐多数派，分区恢复后见到更高 Term 自动退位并回滚未提交日志。", learn: "亲眼见证双 Leader 同时存在却绝不破坏已提交状态。", ref: "raft-2014" },
+          { name: "日志压缩 Snapshot 与联合共识", step: 7, what: "InstallSnapshot 截断无限增长日志；Joint Consensus / 单节点变更安全替换集群成员。", learn: "掌握 etcd / TiKV 等工业级 Raft 存储落地关键。", ref: "raft-2014" }
+        ]
+      },
+      {
+        num: "04",
+        emoji: "🔐",
+        color: "#7c3aed",
+        title: "分布式事务、分片与 NewSQL",
+        steps: "共 6 步",
+        href: "./transactions/index.html",
+        desc: "当单个共识组存不下海量数据时，必须水平分片（Sharding）。逐格演算一致性哈希环、两阶段提交（2PC）阻塞根因、MVCC 写偏序、Percolator 主锁原子提交与 Spanner TrueTime。",
+        topics: [
+          { name: "一致性哈希与虚拟节点", step: 1, what: "哈希环避免取模扩容全量失效，仅迁移约 1/N 数据；虚拟节点消除数据倾斜。", learn: "点击哈希环映射表查看键归属与节点增删迁移率。", ref: "consistent-hashing-1997" },
+          { name: "两阶段提交 (2PC) 与阻塞窗口", step: 2, what: "Prepare 阶段落盘加锁，Commit 阶段下发决议；协调者单点故障会导致参与者持锁卡死。", learn: "在状态时间线上定位 2PC 致命的 In-Doubt 阻塞区间。", ref: "gray-2pc-1978" },
+          { name: "MVCC 快照隔离与写偏序", step: 3, what: "多版本并发控制让读写互不阻塞，但 Snapshot Isolation 下并发医生值班表会出现 Write Skew。", learn: "逐格追踪两个并发快照读如何绕过行锁破坏全局约束。", ref: "ddia-kleppmann" },
+          { name: "Google Percolator 分布式事务", step: 4, what: "Primary Lock + Secondary Locks 两阶段锁，把跨表原子提交收敛为单行 Primary 锁状态翻转。", learn: "看懂 TiDB 早期默认乐观/悲观分布式事务的工程蓝本。", ref: "percolator-2010" },
+          { name: "Google Spanner 与 TrueTime", step: 5, what: "GPS + 铷原子钟给出 [earliest, latest]（ε ≈ 1–7ms），Commit Wait 等待 2ε 换取全球外部一致性。", learn: "滑动 ε 误差上界，计算跨洲事务因果时间戳不重叠证明。", ref: "spanner-2012" },
+          { name: "Calvin 确定性无锁事务", step: 6, what: "先在 Sequencer 层用共识敲定全局执行序列，执行引擎按序确定性跑完，彻底告别 2PC 锁等待。", learn: "对比 Spanner (2PC+Paxos+TrueTime) 与 Calvin 两大流派。", ref: "calvin-2012" }
+        ]
+      },
+      {
+        num: "05",
+        emoji: "🌊",
+        color: "#16a34a",
+        title: "大规模批流分布式计算",
+        steps: "共 6 步",
+        href: "./compute/index.html",
+        desc: "存储之上是算力调度。从 GFS 64MB 块流水线、MapReduce 1800 机 TeraSort 洗牌矩阵，到 Spark RDD 宽窄依赖血统重算、Dataflow 水位线与 Flink 异步屏障精确一次快照。",
+        topics: [
+          { name: "GFS / HDFS 控制流与数据流解耦", step: 1, what: "64MB 大块压缩 Master 元数据至每块 64B，客户端按网络拓扑链式流水线推送 3 副本。", learn: "计算 1PB 文件仅需多少 MB 主节点内存及流水线带宽优势。", ref: "gfs-2003" },
+          { name: "MapReduce Shuffle 全矩阵推演", step: 2, what: "Split → Map → Combiner → Partition & Sort → Shuffle → Reduce，及 Backup Task 抗长尾。", learn: "像算矩阵一样一格格跟踪分布式词频归约过程。", ref: "mapreduce-2004" },
+          { name: "Spark RDD 宽窄依赖与血统容错", step: 3, what: "窄依赖同节点流水线执行，宽依赖切分 Stage；宕机后无需多副本中间落盘，按 Lineage 局部重算。", learn: "看懂 Spark 内存迭代为何比 Hadoop 快 20×–100×。", ref: "spark-rdd-2012" },
+          { name: "事件时间与 Watermark 乱序窗口", step: 4, what: "网络延迟导致日志乱序到达，Watermark(t) 声明事件时间早于 t 的数据大概率已齐。", learn: "单步注入乱序与迟到事件，观察窗口何时触发计算。", ref: "dataflow-2015" },
+          { name: "Flink 异步屏障快照 (ABS)", step: 5, what: "Checkpoint Barrier 随流流动，多输入流屏障对齐，实现无停顿端到端 Exactly-Once。", learn: "对比批处理重算与流处理状态快照恢复闭环。", ref: "flink-abs-2015" },
+          { name: "Ray 动态 Task / Actor 分布式底座", step: 6, what: "面向强化学习与大模型推理调度：GCS 元数据解耦 + 共享内存对象存储 Plasma。", learn: "衔接传统大数据引擎与现代 AI 分布式运行时。", ref: "ray-2018" }
+        ]
+      },
+      {
+        num: "06",
+        emoji: "⚡",
+        color: "#e11d48",
+        title: "大模型分布式并行计算",
+        steps: "共 7 步",
+        href: "./llm-parallel/index.html",
+        desc: "分布式计算的当代皇冠：百亿/千亿大模型如何在数千张 GPU 上协同训练？一格格精算 16Ψ 显存墙、Ring-AllReduce 2(N-1)/N 带宽最优环、ZeRO-1/2/3、Megatron 张量切分与 3D 并行。",
+        topics: [
+          { name: "16Ψ 混合精度显存墙精确账本", step: 1, what: "FP16 参数(2B) + FP16 梯度(2B) + FP32 Adam 主权重/动量/方差(4+4+4=12B) = 16 Bytes/参数。", learn: "拖动参数量 Ψ 亲手算出为何 7B 模型静态显存就要 112GB。", ref: "zero-2020" },
+          { name: "Ring-AllReduce 散射归约与全收集", step: 2, what: "N 张 GPU 结成逻辑环：N−1 步 Scatter-Reduce + N−1 步 AllGather，每卡总发送 2(N−1)/N · K。", learn: "点击 4×4 GPU 分块矩阵，一格一格看完梯度是如何在环上累加齐全的！", ref: "ring-allreduce-2009" },
+          { name: "DeepSpeed ZeRO-1 / 2 / 3 显存消除", step: 3, what: "消除数据并行冗余副本：依次切分优化器状态(ZeRO-1)、梯度(ZeRO-2)与参数本身(ZeRO-3)。", learn: "对比 64 卡下显存如何从 112GB 直降至不到 2GB 且仅增 1.5× 通信。", ref: "zero-2020" },
+          { name: "Megatron-LM 张量并行 (列切 × 行切)", step: 4, what: "第一层权重按列切分独立过非线性激活，第二层权重按行切分再做一次 AllReduce 求和。", learn: "在分块矩阵乘法台上验证 [Y1, Y2]·[B1; B2] = Y1B1 + Y2B2 零误差等价！", ref: "megatron-lm-2019" },
+          { name: "流水线并行 (GPipe vs 1F1B) 与气泡率", step: 5, what: "层间切分 p 个 Stage、拆 m 个 Micro-batch，空转气泡占比 (p−1)/(m+p−1)，1F1B 省峰值激活显存。", learn: "调节 Stage 数与 Micro-batch 数实时压低流水线空泡。", ref: "gpipe-1f1b-2019" },
+          { name: "通信原语家族全矩阵对比", step: 6, what: "Broadcast / Scatter / Gather / Reduce / AllGather / ReduceScatter / AllReduce / AllToAll(MoE)。", learn: "点击任意原语输出格，秒懂 AllReduce = ReduceScatter + AllGather。", ref: "ring-allreduce-2009" },
+          { name: "3D 并行与物理网络拓扑映射", step: 7, what: "H100 机内 NVLink 900 GB/s vs 跨机 NDR IB 50 GB/s（18× 带宽差）：TP 锁机内，PP/DP 跨机器。", learn: "像超算架构师一样给定千卡集群规划 (TP, PP, DP) 最优三维切分。", ref: "h100-nvlink" }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("roadmap-grid");
+    const scrim = document.getElementById("scrim");
+    const drawer = document.getElementById("drawer");
+    const drawerBody = document.getElementById("drawer-body");
+
+    function openTopicDrawer(mod, t) {
+      const refObj = window.DIST_REFS[t.ref];
+      drawerBody.innerHTML = `
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+          <span class="mod-num" style="--mc:${mod.color}">${mod.emoji} 模块 ${mod.num} · 第 ${t.step} 步</span>
+        </div>
+        <h2 style="font-size:23px;margin:6px 0 12px;line-height:1.35">${t.name}</h2>
+        <h3 style="font-size:15.5px;margin:18px 0 6px;color:var(--ink)">💡 核心原理是什么？</h3>
+        <p style="font-size:14.8px;color:var(--ink-soft);margin:0">${t.what}</p>
+        <h3 style="font-size:15.5px;margin:18px 0 6px;color:var(--ink)">🎯 交互实验你将亲手算清：</h3>
+        <p style="font-size:14.8px;color:var(--ink-soft);margin:0">${t.learn}</p>
+        ${refObj ? `
+          <h3 style="font-size:15.5px;margin:18px 0 6px;color:var(--ink)">📚 权威出处与真实数据核验</h3>
+          <div class="calc" style="margin-top:6px;font-size:13.2px">
+            <b>${refObj.title}</b> (${refObj.authors}, <i>${refObj.tag}</i>)<br>
+            ${refObj.fact}<br>
+            <a href="${refObj.url}" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:650">查阅原论文 / 官方规范 PDF ↗</a>
+          </div>
+        ` : ""}
+        <div style="margin-top:24px">
+          <a class="btn" href="${mod.href}#${t.step}" style="text-decoration:none;display:inline-flex">
+            立即进入该步交互推演台 →
+          </a>
+        </div>
+      `;
+      scrim.classList.add("on");
+      drawer.classList.add("open");
+    }
+
+    function closeDrawer() {
+      scrim.classList.remove("on");
+      drawer.classList.remove("open");
+    }
+
+    document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+    scrim.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
+    });
+
+    COURSE_MAP.forEach((mod) => {
+      const card = document.createElement("article");
+      card.className = "mod-card";
+      card.style.setProperty("--mc", mod.color);
+
+      const top = document.createElement("div");
+      top.innerHTML = `
+        <div class="mod-badge-row">
+          <span class="mod-num">${mod.emoji} 阶段 ${mod.num}</span>
+          <span class="mod-steps-count">${mod.steps}</span>
+        </div>
+        <h3>${mod.title}</h3>
+        <p>${mod.desc}</p>
+      `;
+
+      const pills = document.createElement("div");
+      pills.className = "topic-pills";
+      mod.topics.forEach((t) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "topic-pill";
+        b.textContent = `${t.step}. ${t.name}`;
+        b.addEventListener("click", () => openTopicDrawer(mod, t));
+        pills.appendChild(b);
+      });
+      top.appendChild(pills);
+
+      const enter = document.createElement("a");
+      enter.className = "mod-enter";
+      enter.href = mod.href;
+      enter.innerHTML = `<span>开始一格一格推演本模块</span><span>→</span>`;
+
+      card.append(top, enter);
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

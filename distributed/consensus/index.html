@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从 FLP 不可能定理与 2f+1 vs 3f+1 法定人数推导，逐拍拆解 Raft 任期选举、投票安全性、prevLog 日志修复、Figure 8 旧任期提交禁令与分区自愈。">
+  <title>03 · 共识算法：从 FLP 到 Raft · 图解分布式计算</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/widgets.css">
+  <link rel="stylesheet" href="../css/reference.css">
+  <link rel="stylesheet" href="../css/dark.css">
+</head>
+<body>
+  <header class="head">
+    <div id="series-path"></div>
+    <div class="title-row">
+      <h1>共识算法：从 FLP 到 Raft</h1>
+      <span class="cute-tag">👑 模块 03 · 共 7 步</span>
+    </div>
+    <p class="lead">
+      分布式系统的心脏。先用集合交集算透 2f+1 与 3f+1 的容错边界，再在 5 节点集群上逐拍推演 Raft 随机超时选主、日志对齐，并亲手复现论文里最著名的 Figure 8 旧任期日志覆写陷阱。
+    </p>
+  </header>
+
+  <main class="work">
+    <aside class="side" aria-label="本模块步骤目录">
+      <p class="side-title">03 · Raft 共识算法</p>
+      <p class="side-sub">共 7 步 · 点击任意步跳转</p>
+      <div class="chapters" id="chapters"></div>
+    </aside>
+
+    <div class="content">
+      <article class="stage" id="stage"></article>
+      <div class="pager">
+        <button class="btn ghost" id="prev" type="button">← 上一步</button>
+        <button class="btn" id="next" type="button">下一步 →</button>
+      </div>
+      <footer>
+        悬停页面中任意带虚线下划线的数据/文献标签可查阅论文摘要，点击直达原典 PDF · <a href="../index.html">返回分布式课程总览</a> · <a href="../../">返回几何为欢博客</a>
+      </footer>
+    </div>
+  </main>
+
+  <script src="../js/references.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/sim-engine.js"></script>
+  <script src="../js/chapters/mod3-consensus.js"></script>
+  <script>
+    initDistShell({ activeId: "consensus", rootPrefix: "../", blogRoot: "../../" });
+    mountChapterPage(window.MOD3_CONFIG);
+  </script>
+</body>
+</html>
