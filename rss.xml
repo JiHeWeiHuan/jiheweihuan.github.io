@@ -1,56 +1,293 @@
-<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>几何为欢的云站</title><description>To be yourself</description><link>https://jiheweihuan.github.io/</link><templateTheme>Firefly</templateTheme><templateThemeVersion>6.9.4</templateThemeVersion><templateThemeUrl>https://github.com/CuteLeaf/Firefly</templateThemeUrl><lastBuildDate>2026年12月19日 11:42:41</lastBuildDate><item><title>图解分布式计算：把时钟、Raft 共识、Spanner 与大模型 3D 并行一格一格算清楚</title><link>https://jiheweihuan.github.io/posts/distributed-computing-lab/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/distributed-computing-lab/</guid><description>交互式分布式计算学习专题上线！6 大核心模块、38 步动态矩阵与集群状态机推演，所有数据与定理配备悬浮原典论文引用，支持直接在博客内互动或全屏沉浸学习。</description><pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;我把分布式系统与现代大模型分布式并行计算整理成了一套**「一格一格算清楚」的交互式可视化学习网站**，作为纯静态资源无缝内置在博客 &lt;code&gt;/distributed/&lt;/code&gt; 路径下（顶部导航栏 &lt;strong&gt;「分布式计算」&lt;/strong&gt; 下拉菜单亦可随时直达任一专题）。&lt;/p&gt;
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>几何为欢的云站</title><description>To be yourself</description><link>https://jiheweihuan.github.io/</link><templateTheme>Firefly</templateTheme><templateThemeVersion>6.9.4</templateThemeVersion><templateThemeUrl>https://github.com/CuteLeaf/Firefly</templateThemeUrl><lastBuildDate>2026年12月23日 15:27:34</lastBuildDate><item><title>图解分布式计算：把时钟、Raft 共识、Spanner 与大模型 3D 并行一格一格算清楚</title><link>https://jiheweihuan.github.io/posts/distributed-computing-lab/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/distributed-computing-lab/</guid><description>交互式分布式计算学习专题上线！6 大核心模块、38 步动态矩阵与集群状态机推演，所有数据与定理配备悬浮原典论文引用，支持直接在博客内互动或全屏沉浸学习。</description><pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;我把分布式系统与现代大模型分布式并行计算整理成了一套**「一格一格算清楚」的交互式可视化学习网站**，作为纯静态资源无缝内置在博客 &lt;code&gt;/distributed/&lt;/code&gt; 路径下（顶部导航栏 &lt;strong&gt;「分布式计算」&lt;/strong&gt; 下拉菜单亦可随时直达任一专题）。&lt;/p&gt;
 &lt;section&gt;&lt;h3&gt;✨ 交互特色与课程目录&lt;a href=&quot;#-交互特色与课程目录&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;点「播放」逐步推演，点结果里「任意一格」追根溯源&lt;/strong&gt;：无论是向量时钟合并、Raft 论文著名的 Figure 8 旧任期提交陷阱、MapReduce Shuffle 矩阵，还是 4 卡 Ring-AllReduce 梯度环与 Megatron-LM 列切 × 行切分块矩阵，都可以点击输出格直接高亮上游依赖并查看完整算式。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;事实与数据 100% 悬浮溯源&lt;/strong&gt;：页面中每一处延迟量级、集群实验数据与核心定理，鼠标悬停即可弹出原论文（SOSP / OSDI / NSDI / ATC / SC / RFC）摘要与章节核对，点击直达权威 PDF。&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;阶段&lt;/th&gt;&lt;th&gt;专题入口（点击新窗口沉浸学习）&lt;/th&gt;&lt;th&gt;核心推演内容&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;00&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/&quot;&gt;✦ 分布式计算课程总览与交互知识图谱 ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;物理世界延迟鸿沟 + 6 大阶段 38 个知识点侧滑卡片抽屉&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;01&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/time/&quot;&gt;01 · 时间、时钟与因果序 ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;石英钟漂移、NTP 四时间戳、Happens-Before、Lamport 与向量时钟、Chandy-Lamport 快照&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;02&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/replication/&quot;&gt;02 · 数据复制与一致性光谱 ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;半同步复制、GC 假死脑裂与 Fencing Token、Quorum (&lt;span&gt;&lt;span&gt;W+R&amp;gt;NW+R&amp;gt;N&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;W&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;+&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;R&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&amp;gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;N&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;)、线性一致性审判、CRDT 与 PACELC&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;03&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/consensus/&quot;&gt;03 · 共识算法：从 FLP 到 Raft ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;FLP 定理、&lt;span&gt;&lt;span&gt;2f+12f+1&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;f&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;+&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; vs &lt;span&gt;&lt;span&gt;3f+13f+1&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;3&lt;/span&gt;&lt;span&gt;f&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;+&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 推导、随机选举、日志对齐、Figure 8 提交禁令、分区愈合与快照&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;04&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/transactions/&quot;&gt;04 · 分布式事务、分片与 NewSQL ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;一致性哈希环、2PC In-Doubt 阻塞、MVCC 写偏序、Percolator 主锁、Spanner TrueTime &lt;span&gt;&lt;span&gt;2ε2\varepsilon&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;ε&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 与 Calvin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;05&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/compute/&quot;&gt;05 · 大规模批流分布式计算 ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;GFS 64MB 链式流水线、MapReduce Shuffle、Spark RDD 血统重算、Watermark 与 Flink 异步屏障、Ray&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;06&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/distributed/llm-parallel/&quot;&gt;06 · 大模型分布式并行计算 ↗&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;span&gt;&lt;span&gt;16Ψ16\Psi&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;16Ψ&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 混合精度显存墙、Ring-AllReduce、ZeRO-1/2/3、Megatron 张量并行、1F1B 气泡率与 H100 3D 并行&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;hr /&gt;&lt;/section&gt;
+&lt;/ul&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;阶段&lt;/th&gt;
+&lt;th&gt;专题入口（点击新窗口沉浸学习）&lt;/th&gt;
+&lt;th&gt;核心推演内容&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;00&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/distributed/&quot;&gt;✦ 分布式计算课程总览与交互知识图谱 ↗&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;物理世界延迟鸿沟 + 6 大阶段 38 个知识点侧滑卡片抽屉&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;01&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/distributed/time/&quot;&gt;01 · 时间、时钟与因果序 ↗&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;石英钟漂移、NTP 四时间戳、Happens-Before、Lamport 与向量时钟、Chandy-Lamport 快照&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;02&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/distributed/replication/&quot;&gt;02 · 数据复制与一致性光谱 ↗&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;半同步复制、GC 假死脑裂与 Fencing Token、Quorum (&lt;span&gt;&lt;span&gt;W+R&amp;gt;NW+R&amp;gt;N&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;W&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;+&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;R&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&amp;gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;N&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;)、线性一致性审判、CRDT 与 PACELC&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;03&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/distributed/consensus/&quot;&gt;03 · 共识算法：从 FLP 到 Raft ↗&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;FLP 定理、&lt;span&gt;&lt;span&gt;2f+12f+1&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;f&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;+&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; vs &lt;span&gt;&lt;span&gt;3f+13f+1&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;3&lt;/span&gt;&lt;span&gt;f&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;+&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 推导、随机选举、日志对齐、Figure 8 提交禁令、分区愈合与快照&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;04&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/distributed/transactions/&quot;&gt;04 · 分布式事务、分片与 NewSQL ↗&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;一致性哈希环、2PC In-Doubt 阻塞、MVCC 写偏序、Percolator 主锁、Spanner TrueTime &lt;span&gt;&lt;span&gt;2ε2\varepsilon&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;ε&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 与 Calvin&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;05&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/distributed/compute/&quot;&gt;05 · 大规模批流分布式计算 ↗&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;GFS 64MB 链式流水线、MapReduce Shuffle、Spark RDD 血统重算、Watermark 与 Flink 异步屏障、Ray&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;06&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/distributed/llm-parallel/&quot;&gt;06 · 大模型分布式并行计算 ↗&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;&lt;span&gt;&lt;span&gt;16Ψ16\Psi&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;16Ψ&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 混合精度显存墙、Ring-AllReduce、ZeRO-1/2/3、Megatron 张量并行、1F1B 气泡率与 H100 3D 并行&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;hr /&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h3&gt;🖥️ 博客内嵌实时交互预览（可直接点击体验）&lt;a href=&quot;#️-博客内嵌实时交互预览可直接点击体验&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div&gt;
   
-&lt;/div&gt;&lt;/section&gt;</content:encoded></item><item><title>大语言模型后训练与强化学习：一份 68 页的详细研究报告</title><link>https://jiheweihuan.github.io/posts/llm-post-training-rl/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/llm-post-training-rl/</guid><description>从策略梯度推导、PPO/DPO/GRPO 到 RLVR 与 DeepSeek-R1：一份包含完整数学推导、15 幅原理图和可运行代码的后训练研究报告，可直接在页面中阅读 PDF。</description><pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;最近把过去一段时间整理的后训练与强化学习笔记系统化成了一份完整报告：
+&lt;/div&gt;&lt;/section&gt;</content:encoded></item><item><title>大数定律与中心极限定理：关系、区别与解题判断</title><link>https://jiheweihuan.github.io/posts/law-of-large-numbers-and-central-limit-theorem/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/law-of-large-numbers-and-central-limit-theorem/</guid><description>梳理大数定律与中心极限定理的核心结论、典型定理、逻辑关系、区别和常用解题判断方法。</description><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate><content:encoded>&lt;section&gt;&lt;h1&gt;大数定律与中心极限定理：关系、区别与解题判断&lt;a href=&quot;#大数定律与中心极限定理关系区别与解题判断&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h1&gt;&lt;section&gt;&lt;h2&gt;1. 核心结论&lt;a href=&quot;#1-核心结论&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;记 (S_n=\sum_{i=1}^nX_i)，(overline X_n=S_n/n)。&lt;/p&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;大数定律&lt;/strong&gt;：研究平均值是否稳定，典型结论为 (overline X_n\to\mu)。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;中心极限定理&lt;/strong&gt;：研究稳定值附近的波动，典型结论为 ((S_n-n\mu)/(\sigma\sqrt n)\Rightarrow N(0,1))。&lt;/li&gt;
+&lt;/ul&gt;&lt;p&gt;一句话：&lt;/p&gt;&lt;blockquote&gt;&lt;p&gt;大数定律回答“平均值会不会趋近理论均值”；中心极限定理回答“偏差如何波动、概率是多少”。&lt;/p&gt;&lt;/blockquote&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;2. 定理对照表&lt;a href=&quot;#2-定理对照表&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;定理&lt;/th&gt;
+&lt;th&gt;典型条件&lt;/th&gt;
+&lt;th&gt;结论&lt;/th&gt;
+&lt;th&gt;主要用途&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;大数定律&lt;/td&gt;
+&lt;td&gt;依具体版本而定&lt;/td&gt;
+&lt;td&gt;平均值趋近确定值，通常为均值&lt;/td&gt;
+&lt;td&gt;判断平均结果是否稳定&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;马尔可夫大数定律&lt;/td&gt;
+&lt;td&gt;(operatorname{Var}(S_n)/n^2\to0)&lt;/td&gt;
+&lt;td&gt;((S_n-\mathbb ES_n)/n\xrightarrow{P}0)&lt;/td&gt;
+&lt;td&gt;较一般条件下证明稳定性&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;切比雪夫大数定律&lt;/td&gt;
+&lt;td&gt;独立或两两不相关，方差有界&lt;/td&gt;
+&lt;td&gt;(n^{-1}\sum(X_i-\mathbb EX_i)\xrightarrow{P}0)&lt;/td&gt;
+&lt;td&gt;用方差和切比雪夫不等式证明&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;伯努利大数定律&lt;/td&gt;
+&lt;td&gt;(X_i) 独立同分布，(X_i\sim B(1,p))&lt;/td&gt;
+&lt;td&gt;(S_n/n\xrightarrow{P}p)，强形式为几乎处处收敛&lt;/td&gt;
+&lt;td&gt;频率趋近概率&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;中心极限定理&lt;/td&gt;
+&lt;td&gt;满足相应版本的正则条件&lt;/td&gt;
+&lt;td&gt;标准化和趋近正态分布&lt;/td&gt;
+&lt;td&gt;大样本概率和误差计算&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;林德贝格—勒维中心极限定理&lt;/td&gt;
+&lt;td&gt;独立同分布，均值 (mu)，方差 (0&amp;lt;\sigma^2&amp;lt;\infty)&lt;/td&gt;
+&lt;td&gt;((S_n-n\mu)/(\sigma\sqrt n)\Rightarrow N(0,1))&lt;/td&gt;
+&lt;td&gt;一般独立同分布样本的正态近似&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;德莫夫—拉普拉斯中心极限定理&lt;/td&gt;
+&lt;td&gt;(S_n\sim B(n,p))，(n) 较大&lt;/td&gt;
+&lt;td&gt;((S_n-np)/\sqrt{np(1-p)}\Rightarrow N(0,1))&lt;/td&gt;
+&lt;td&gt;二项分布的正态近似&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;3. 大数定律&lt;a href=&quot;#3-大数定律&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;section&gt;&lt;h3&gt;3.1 马尔可夫大数定律&lt;a href=&quot;#31-马尔可夫大数定律&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;若&lt;/p&gt;&lt;p&gt;[
+\frac{\operatorname{Var}(S_n)}{n^2}\to0,
+]&lt;/p&gt;&lt;p&gt;则&lt;/p&gt;&lt;p&gt;[
+\frac{S_n-\mathbb ES_n}{n}\xrightarrow{P}0.
+]&lt;/p&gt;&lt;p&gt;若所有 (X_i) 的均值都是 (mu)，则 (S_n/n\xrightarrow{P}\mu)。&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;h3&gt;3.2 切比雪夫大数定律&lt;a href=&quot;#32-切比雪夫大数定律&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;若 (X_i) 独立或两两不相关，且 (operatorname{Var}(X_i)\le C)，则&lt;/p&gt;&lt;p&gt;[
+\frac1n\sum_{i=1}^n(X_i-\mathbb EX_i)\xrightarrow{P}0.
+]&lt;/p&gt;&lt;p&gt;证明思路：&lt;/p&gt;&lt;p&gt;[
+\operatorname{Var}\left(\frac1n\sum X_i\right)
+=\frac1{n^2}\sum\operatorname{Var}(X_i)
+\le\frac Cn\to0,
+]&lt;/p&gt;&lt;p&gt;再由切比雪夫不等式即可。&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;h3&gt;3.3 伯努利大数定律&lt;a href=&quot;#33-伯努利大数定律&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;若每次试验成功概率为 (p)，(S_n) 为 (n) 次试验的成功次数，则&lt;/p&gt;&lt;p&gt;[
+\frac{S_n}{n}\xrightarrow{P}p.
+]&lt;/p&gt;&lt;p&gt;即：&lt;/p&gt;&lt;p&gt;[
+\boxed{\text{成功频率}\longrightarrow\text{成功概率}}
+]&lt;/p&gt;&lt;/section&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;4. 中心极限定理&lt;a href=&quot;#4-中心极限定理&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;section&gt;&lt;h3&gt;4.1 林德贝格—勒维定理&lt;a href=&quot;#41-林德贝格勒维定理&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;若 (X_1,X_2,\ldots) 独立同分布，(mathbb EX_i=\mu)，(operatorname{Var}(X_i)=\sigma^2&amp;lt;\infty)，则&lt;/p&gt;&lt;p&gt;[
+\frac{S_n-n\mu}{\sigma\sqrt n}\Rightarrow N(0,1).
+]&lt;/p&gt;&lt;p&gt;等价地：&lt;/p&gt;&lt;p&gt;[
+\frac{\overline X_n-\mu}{\sigma/\sqrt n}\Rightarrow N(0,1).
+]&lt;/p&gt;&lt;p&gt;因此大样本下：&lt;/p&gt;&lt;p&gt;[
+\overline X_n\approx N\left(\mu,\frac{\sigma^2}{n}\right).
+]&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;h3&gt;4.2 德莫夫—拉普拉斯定理&lt;a href=&quot;#42-德莫夫拉普拉斯定理&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;若 (S_n\sim B(n,p))，令 (q=1-p)，则&lt;/p&gt;&lt;p&gt;[
+\mathbb ES_n=np,\qquad \operatorname{Var}(S_n)=npq.
+]&lt;/p&gt;&lt;p&gt;当 (n) 较大时：&lt;/p&gt;&lt;p&gt;[
+\frac{S_n-np}{\sqrt{npq}}\Rightarrow N(0,1),
+\qquad
+S_n\approx N(np,npq).
+]&lt;/p&gt;&lt;p&gt;计算 (P(a\le S_n\le b)) 时通常进行连续性修正：&lt;/p&gt;&lt;p&gt;[
+P(a\le S_n\le b)\approx
+P\left(
+\frac{a-0.5-np}{\sqrt{npq}}\le Z\le
+\frac{b+0.5-np}{\sqrt{npq}}
+\right).
+]&lt;/p&gt;&lt;/section&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;5. 逻辑关系&lt;a href=&quot;#5-逻辑关系&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;flowchart TD
+    LL[大数定律] --&amp;gt; M[马尔可夫大数定律&amp;lt;br/&amp;gt;Var(S_n)/n² → 0]
+    LL --&amp;gt; C[切比雪夫大数定律&amp;lt;br/&amp;gt;独立或不相关 + 方差受控]
+    LL --&amp;gt; B[伯努利大数定律&amp;lt;br/&amp;gt;伯努利变量的特殊情形]
+    M --&amp;gt; MS[平均值依概率稳定]
+    C --&amp;gt; CS[通过切比雪夫不等式得到稳定]
+    B --&amp;gt; BS[成功频率 → 成功概率]
+
+    CLT[中心极限定理] --&amp;gt; L[林德贝格—勒维&amp;lt;br/&amp;gt;独立同分布 + 方差有限]
+    CLT --&amp;gt; D[德莫夫—拉普拉斯&amp;lt;br/&amp;gt;二项或伯努利特殊情形]
+    L --&amp;gt; LS[标准化和 → N(0,1)]
+    D --&amp;gt; DS[B(n,p) → 正态近似]&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;p&gt;通常可记：&lt;/p&gt;&lt;p&gt;[
+\text{德莫夫—拉普拉斯}\subset\text{林德贝格—勒维}\subset\text{中心极限定理体系}.
+]&lt;/p&gt;&lt;p&gt;对马尔可夫和切比雪夫定理，不同教材的条件表述可能不同，不宜机械地认为所有版本严格包含；基础题中可将切比雪夫理解为通过方差控制得到马尔可夫型结论的常见情形。&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;6. 大数定律与中心极限定理的区别&lt;a href=&quot;#6-大数定律与中心极限定理的区别&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;维度&lt;/th&gt;
+&lt;th&gt;大数定律&lt;/th&gt;
+&lt;th&gt;中心极限定理&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;研究重点&lt;/td&gt;
+&lt;td&gt;平均值是否稳定&lt;/td&gt;
+&lt;td&gt;总和或平均值如何波动&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;典型结论&lt;/td&gt;
+&lt;td&gt;(overline X_n\to\mu)&lt;/td&gt;
+&lt;td&gt;(\sqrt n(\overline X_n-\mu)/\sigma\Rightarrow N(0,1))&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;是否标准化&lt;/td&gt;
+&lt;td&gt;通常不需要&lt;/td&gt;
+&lt;td&gt;必须标准化&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;结论对象&lt;/td&gt;
+&lt;td&gt;确定值&lt;/td&gt;
+&lt;td&gt;正态分布&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;常见题型&lt;/td&gt;
+&lt;td&gt;频率趋向概率、平均值趋向均值&lt;/td&gt;
+&lt;td&gt;大样本概率、误差概率、正态近似&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;7. 解题判断&lt;a href=&quot;#7-解题判断&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;题目特征&lt;/th&gt;
+&lt;th&gt;选择&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;问平均值长期趋向哪里&lt;/td&gt;
+&lt;td&gt;大数定律&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;成功或失败，问成功频率趋势&lt;/td&gt;
+&lt;td&gt;伯努利大数定律&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;独立或不相关且方差有界&lt;/td&gt;
+&lt;td&gt;切比雪夫大数定律&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;给出 (operatorname{Var}(S_n)/n^2\to0)&lt;/td&gt;
+&lt;td&gt;马尔可夫大数定律&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;独立同分布、方差有限、求大样本概率&lt;/td&gt;
+&lt;td&gt;林德贝格—勒维&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(S_n\sim B(n,p))，(n) 较大&lt;/td&gt;
+&lt;td&gt;德莫夫—拉普拉斯&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;section&gt;&lt;h3&gt;统一解题模板&lt;a href=&quot;#统一解题模板&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;问趋势&lt;/strong&gt;：判断是否使用大数定律，目标通常是 (overline X_n\to\mu)。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;问概率&lt;/strong&gt;：判断是否使用中心极限定理。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;求均值和方差&lt;/strong&gt;：总和通常为 (n\mu)、(n\sigma^2)；二项分布为 (np)、(np(1-p))。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;标准化&lt;/strong&gt;：&lt;/p&gt;
+&lt;p&gt;[
+Z=\frac{S_n-n\mu}{\sigma\sqrt n}
+\quad\text{或}\quad
+Z=\frac{\overline X_n-\mu}{\sigma/\sqrt n}.
+]&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;二项分布&lt;/strong&gt;：使用&lt;/p&gt;
+&lt;p&gt;[
+Z=\frac{S_n-np}{\sqrt{np(1-p)}},
+]&lt;/p&gt;
+&lt;p&gt;区间概率通常加连续性修正 (0.5)。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;&lt;/section&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;8. 一页速记&lt;a href=&quot;#8-一页速记&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;看到的关键词&lt;/th&gt;
+&lt;th&gt;立即联想&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;平均值趋向、频率稳定&lt;/td&gt;
+&lt;td&gt;大数定律&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;成功频率、概率 (p)&lt;/td&gt;
+&lt;td&gt;伯努利大数定律&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;方差有界、独立或不相关&lt;/td&gt;
+&lt;td&gt;切比雪夫大数定律&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;总方差除以 (n^2) 趋零&lt;/td&gt;
+&lt;td&gt;马尔可夫大数定律&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;大样本概率、误差、标准化&lt;/td&gt;
+&lt;td&gt;中心极限定理&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;独立同分布、方差有限&lt;/td&gt;
+&lt;td&gt;林德贝格—勒维&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;二项分布 (B(n,p))&lt;/td&gt;
+&lt;td&gt;德莫夫—拉普拉斯&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;p&gt;最重要的三个公式：&lt;/p&gt;&lt;p&gt;[
+\boxed{\overline X_n\to\mu}
+]&lt;/p&gt;&lt;p&gt;[
+\boxed{\frac{\sqrt n(\overline X_n-\mu)}{\sigma}\Rightarrow N(0,1)}
+]&lt;/p&gt;&lt;p&gt;[
+\boxed{S_n\sim B(n,p)\ \Longrightarrow\ S_n\approx N(np,np(1-p))}
+]&lt;/p&gt;&lt;/section&gt;&lt;/section&gt;</content:encoded></item><item><title>大语言模型后训练与强化学习：一份 68 页的详细研究报告</title><link>https://jiheweihuan.github.io/posts/llm-post-training-rl/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/llm-post-training-rl/</guid><description>从策略梯度推导、PPO/DPO/GRPO 到 RLVR 与 DeepSeek-R1：一份包含完整数学推导、15 幅原理图和可运行代码的后训练研究报告，可直接在页面中阅读 PDF。</description><pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;最近把过去一段时间整理的后训练与强化学习笔记系统化成了一份完整报告：
 &lt;strong&gt;《大语言模型后训练与强化学习：对齐理论 · RLHF/RLVR 算法推导 · 推理强化 · 系统工程》&lt;/strong&gt;。
 全文 &lt;strong&gt;68 页、15 章&lt;/strong&gt;，包含从策略梯度定理到 GRPO/DAPO 的完整数学推导、
 15 幅原创 SVG 原理图，以及一个可直接运行的 GRPO 参考实现。&lt;/p&gt;
@@ -64,97 +301,97 @@ Bradley–Terry 奖励模型的极大似然、RLHF 目标的拉格朗日闭式�
 &lt;li&gt;&lt;strong&gt;工程主线&lt;/strong&gt;：四种系统架构（colocate / 分离 / hybrid / 异步）、vLLM rollout 与权重同步、
 完整 PyTorch 参考实现、超参数清单、8 类故障排查表与训练健康度诊断。&lt;/li&gt;
 &lt;/ul&gt;&lt;/section&gt;
-&lt;section&gt;&lt;h2&gt;章节导航&lt;a href=&quot;#章节导航&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;点击章节可直接跳到 PDF 对应页：&lt;/p&gt;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;章节&lt;/th&gt;&lt;th&gt;主题&lt;/th&gt;&lt;th&gt;PDF 页&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;引言：后训练决定模型“是谁”&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=7&quot;&gt;第 7 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;数学基础：策略梯度、方差控制与 KL 约束&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=11&quot;&gt;第 11 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;监督微调：格式、任务与行为克隆&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=17&quot;&gt;第 17 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;奖励建模：从人类偏好的标量化&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=20&quot;&gt;第 20 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;RLHF-PPO：完整剖析&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=23&quot;&gt;第 23 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;直接偏好优化：闭式解与分类损失&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=27&quot;&gt;第 27 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;GRPO 与组相对方法：删除 critic&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=31&quot;&gt;第 31 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;RLVR 与推理强化：R1 的完整故事&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=34&quot;&gt;第 34 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;测试时计算扩展：用推理 FLOPs 换精度&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=38&quot;&gt;第 38 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;前沿专题：自博弈、智能体 RL、多模态与蒸馏&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=42&quot;&gt;第 42 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;11&lt;/td&gt;&lt;td&gt;训练框架与系统架构&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=45&quot;&gt;第 45 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;12&lt;/td&gt;&lt;td&gt;工程实践：参考实现、配置与排错&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=49&quot;&gt;第 49 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;13&lt;/td&gt;&lt;td&gt;性能优化：算力配比与算法-系统协同&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=53&quot;&gt;第 53 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;14&lt;/td&gt;&lt;td&gt;评测与训练诊断&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=56&quot;&gt;第 56 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;15&lt;/td&gt;&lt;td&gt;开放问题与总结&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=59&quot;&gt;第 59 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;附录&lt;/td&gt;&lt;td&gt;符号表、算法速查、完整训练循环&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=62&quot;&gt;第 62 页&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;章节导航&lt;a href=&quot;#章节导航&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;点击章节可直接跳到 PDF 对应页：&lt;/p&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;章节&lt;/th&gt;
+&lt;th&gt;主题&lt;/th&gt;
+&lt;th&gt;PDF 页&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;引言：后训练决定模型“是谁”&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=7&quot;&gt;第 7 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;数学基础：策略梯度、方差控制与 KL 约束&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=11&quot;&gt;第 11 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;监督微调：格式、任务与行为克隆&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=17&quot;&gt;第 17 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;奖励建模：从人类偏好的标量化&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=20&quot;&gt;第 20 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;RLHF-PPO：完整剖析&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=23&quot;&gt;第 23 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;6&lt;/td&gt;
+&lt;td&gt;直接偏好优化：闭式解与分类损失&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=27&quot;&gt;第 27 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7&lt;/td&gt;
+&lt;td&gt;GRPO 与组相对方法：删除 critic&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=31&quot;&gt;第 31 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;8&lt;/td&gt;
+&lt;td&gt;RLVR 与推理强化：R1 的完整故事&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=34&quot;&gt;第 34 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;9&lt;/td&gt;
+&lt;td&gt;测试时计算扩展：用推理 FLOPs 换精度&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=38&quot;&gt;第 38 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;10&lt;/td&gt;
+&lt;td&gt;前沿专题：自博弈、智能体 RL、多模态与蒸馏&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=42&quot;&gt;第 42 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;11&lt;/td&gt;
+&lt;td&gt;训练框架与系统架构&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=45&quot;&gt;第 45 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;12&lt;/td&gt;
+&lt;td&gt;工程实践：参考实现、配置与排错&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=49&quot;&gt;第 49 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;13&lt;/td&gt;
+&lt;td&gt;性能优化：算力配比与算法-系统协同&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=53&quot;&gt;第 53 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;14&lt;/td&gt;
+&lt;td&gt;评测与训练诊断&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=56&quot;&gt;第 56 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;15&lt;/td&gt;
+&lt;td&gt;开放问题与总结&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=59&quot;&gt;第 59 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;附录&lt;/td&gt;
+&lt;td&gt;符号表、算法速查、完整训练循环&lt;/td&gt;
+&lt;td&gt;&lt;a href=&quot;/posts/llm-post-rl/post-training-rl.pdf#page=62&quot;&gt;第 62 页&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h2&gt;几幅原理图&lt;a href=&quot;#几幅原理图&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;后训练全景（预训练 → SFT → 奖励模型 → RL → 测试时计算）：&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;figure&gt;&lt;img src=&quot;/posts/llm-post-rl/fig01-pipeline.svg&quot; alt=&quot;后训练流水线全景&quot; /&gt;&lt;figcaption&gt;后训练流水线全景&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;GRPO 的核心：用同一提示的 &lt;span&gt;&lt;span&gt;GG&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;G&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 个采样构成对照组，组均值基线替代 critic：&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;figure&gt;&lt;img src=&quot;/posts/llm-post-rl/fig08-grpo.svg&quot; alt=&quot;GRPO 组相对优势&quot; /&gt;&lt;figcaption&gt;GRPO 组相对优势&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;RLVR：把奖励从“学出来的代理”换成“不可攻破的规则”：&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;figure&gt;&lt;img src=&quot;/posts/llm-post-rl/fig09-rlvr.svg&quot; alt=&quot;RLVR 流水线&quot; /&gt;&lt;figcaption&gt;RLVR 流水线&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;PPO 的 clip 目标为什么取 &lt;span&gt;&lt;span&gt;min⁡\min&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;min&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;——上下两侧的有效景观：&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;figure&gt;&lt;img src=&quot;/posts/llm-post-rl/fig05-ppo.svg&quot; alt=&quot;PPO clip 目标&quot; /&gt;&lt;figcaption&gt;PPO clip 目标&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;&lt;/p&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h2&gt;一点说明&lt;a href=&quot;#一点说明&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;报告使用 XeLaTeX + &lt;code&gt;ctexbook&lt;/code&gt; 排版，数学公式全部为可复制的 LaTeX 源码表达；
@@ -180,210 +417,210 @@ r8 r9 r10 r11
 saved by caller:
 r12 r13 r14 r15&lt;p&gt;&lt;/p&gt;
 &lt;p&gt;&lt;/p&gt;&lt;figure&gt;&lt;img src=&quot;/posts/csapp/img04.png&quot; alt=&quot;CSAPP 笔记图 2&quot; /&gt;&lt;figcaption&gt;CSAPP 笔记图 2&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;&lt;/p&gt;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;规则&lt;/th&gt;&lt;th&gt;说明&lt;/th&gt;&lt;th&gt;适用范围&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;规则 1：前缀或后缀&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;64 位 = 在核心字母前加 &lt;code&gt;r&lt;/code&gt;；32 位 = 加 &lt;code&gt;e&lt;/code&gt;（extended）；16 位 = 只写核心字母；8 位 = 末尾加 &lt;code&gt;l&lt;/code&gt;（low）或 &lt;code&gt;h&lt;/code&gt;（high 8 位）&lt;/td&gt;&lt;td&gt;前 8 个&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;规则 2：后缀&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;不加后缀表示 64 位；&lt;code&gt;d&lt;/code&gt; = double word（32）；&lt;code&gt;w&lt;/code&gt; = word（16）；&lt;code&gt;b&lt;/code&gt; = byte（8）&lt;/td&gt;&lt;td&gt;r8–r15&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;64&lt;/th&gt;&lt;th&gt;32&lt;/th&gt;&lt;th&gt;16&lt;/th&gt;&lt;th&gt;8 低&lt;/th&gt;&lt;th&gt;8 高&lt;/th&gt;&lt;th&gt;常见用途&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;rax&lt;/td&gt;&lt;td&gt;eax&lt;/td&gt;&lt;td&gt;ax&lt;/td&gt;&lt;td&gt;al&lt;/td&gt;&lt;td&gt;ah&lt;/td&gt;&lt;td&gt;累加、返回值&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rbx&lt;/td&gt;&lt;td&gt;ebx&lt;/td&gt;&lt;td&gt;bx&lt;/td&gt;&lt;td&gt;bl&lt;/td&gt;&lt;td&gt;bh&lt;/td&gt;&lt;td&gt;基址、被调用者保存&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rcx&lt;/td&gt;&lt;td&gt;ecx&lt;/td&gt;&lt;td&gt;cx&lt;/td&gt;&lt;td&gt;cl&lt;/td&gt;&lt;td&gt;ch&lt;/td&gt;&lt;td&gt;计数、循环（Win 第 1 参数）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rdx&lt;/td&gt;&lt;td&gt;edx&lt;/td&gt;&lt;td&gt;dx&lt;/td&gt;&lt;td&gt;dl&lt;/td&gt;&lt;td&gt;dh&lt;/td&gt;&lt;td&gt;数据、乘除高位（Win 第 2 参数）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rsi&lt;/td&gt;&lt;td&gt;esi&lt;/td&gt;&lt;td&gt;si&lt;/td&gt;&lt;td&gt;sil&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;源变址（Linux 第 2 参数）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rdi&lt;/td&gt;&lt;td&gt;edi&lt;/td&gt;&lt;td&gt;di&lt;/td&gt;&lt;td&gt;dil&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;目的变址（Linux 第 1 参数）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rbp&lt;/td&gt;&lt;td&gt;ebp&lt;/td&gt;&lt;td&gt;bp&lt;/td&gt;&lt;td&gt;bpl&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;栈帧基址&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rsp&lt;/td&gt;&lt;td&gt;esp&lt;/td&gt;&lt;td&gt;sp&lt;/td&gt;&lt;td&gt;spl&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;栈顶指针&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r8&lt;/td&gt;&lt;td&gt;r8d&lt;/td&gt;&lt;td&gt;r8w&lt;/td&gt;&lt;td&gt;r8b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;第 5 参数&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r9&lt;/td&gt;&lt;td&gt;r9d&lt;/td&gt;&lt;td&gt;r9w&lt;/td&gt;&lt;td&gt;r9b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;第 6 参数&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r10&lt;/td&gt;&lt;td&gt;r10d&lt;/td&gt;&lt;td&gt;r10w&lt;/td&gt;&lt;td&gt;r10b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;临时&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r11&lt;/td&gt;&lt;td&gt;r11d&lt;/td&gt;&lt;td&gt;r11w&lt;/td&gt;&lt;td&gt;r11b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;临时&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r12&lt;/td&gt;&lt;td&gt;r12d&lt;/td&gt;&lt;td&gt;r12w&lt;/td&gt;&lt;td&gt;r12b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;被调用者保存&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r13&lt;/td&gt;&lt;td&gt;r13d&lt;/td&gt;&lt;td&gt;r13w&lt;/td&gt;&lt;td&gt;r13b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;被调用者保存&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r14&lt;/td&gt;&lt;td&gt;r14d&lt;/td&gt;&lt;td&gt;r14w&lt;/td&gt;&lt;td&gt;r14b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;被调用者保存&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;r15&lt;/td&gt;&lt;td&gt;r15d&lt;/td&gt;&lt;td&gt;r15w&lt;/td&gt;&lt;td&gt;r15b&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;被调用者保存&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</content:encoded></item><item><title>我为何学习和工作</title><link>https://jiheweihuan.github.io/posts/why-i-learn-and-work/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/why-i-learn-and-work/</guid><pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;首先，我是人，我活着，我的生存不需要失去人性。
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;规则&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;th&gt;适用范围&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;规则 1：前缀或后缀&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;64 位 = 在核心字母前加 &lt;code&gt;r&lt;/code&gt;；32 位 = 加 &lt;code&gt;e&lt;/code&gt;（extended）；16 位 = 只写核心字母；8 位 = 末尾加 &lt;code&gt;l&lt;/code&gt;（low）或 &lt;code&gt;h&lt;/code&gt;（high 8 位）&lt;/td&gt;
+&lt;td&gt;前 8 个&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;规则 2：后缀&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;不加后缀表示 64 位；&lt;code&gt;d&lt;/code&gt; = double word（32）；&lt;code&gt;w&lt;/code&gt; = word（16）；&lt;code&gt;b&lt;/code&gt; = byte（8）&lt;/td&gt;
+&lt;td&gt;r8–r15&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;64&lt;/th&gt;
+&lt;th&gt;32&lt;/th&gt;
+&lt;th&gt;16&lt;/th&gt;
+&lt;th&gt;8 低&lt;/th&gt;
+&lt;th&gt;8 高&lt;/th&gt;
+&lt;th&gt;常见用途&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;rax&lt;/td&gt;
+&lt;td&gt;eax&lt;/td&gt;
+&lt;td&gt;ax&lt;/td&gt;
+&lt;td&gt;al&lt;/td&gt;
+&lt;td&gt;ah&lt;/td&gt;
+&lt;td&gt;累加、返回值&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;rbx&lt;/td&gt;
+&lt;td&gt;ebx&lt;/td&gt;
+&lt;td&gt;bx&lt;/td&gt;
+&lt;td&gt;bl&lt;/td&gt;
+&lt;td&gt;bh&lt;/td&gt;
+&lt;td&gt;基址、被调用者保存&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;rcx&lt;/td&gt;
+&lt;td&gt;ecx&lt;/td&gt;
+&lt;td&gt;cx&lt;/td&gt;
+&lt;td&gt;cl&lt;/td&gt;
+&lt;td&gt;ch&lt;/td&gt;
+&lt;td&gt;计数、循环（Win 第 1 参数）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;rdx&lt;/td&gt;
+&lt;td&gt;edx&lt;/td&gt;
+&lt;td&gt;dx&lt;/td&gt;
+&lt;td&gt;dl&lt;/td&gt;
+&lt;td&gt;dh&lt;/td&gt;
+&lt;td&gt;数据、乘除高位（Win 第 2 参数）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;rsi&lt;/td&gt;
+&lt;td&gt;esi&lt;/td&gt;
+&lt;td&gt;si&lt;/td&gt;
+&lt;td&gt;sil&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;源变址（Linux 第 2 参数）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;rdi&lt;/td&gt;
+&lt;td&gt;edi&lt;/td&gt;
+&lt;td&gt;di&lt;/td&gt;
+&lt;td&gt;dil&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;目的变址（Linux 第 1 参数）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;rbp&lt;/td&gt;
+&lt;td&gt;ebp&lt;/td&gt;
+&lt;td&gt;bp&lt;/td&gt;
+&lt;td&gt;bpl&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;栈帧基址&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;rsp&lt;/td&gt;
+&lt;td&gt;esp&lt;/td&gt;
+&lt;td&gt;sp&lt;/td&gt;
+&lt;td&gt;spl&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;栈顶指针&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;r8&lt;/td&gt;
+&lt;td&gt;r8d&lt;/td&gt;
+&lt;td&gt;r8w&lt;/td&gt;
+&lt;td&gt;r8b&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;第 5 参数&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;r9&lt;/td&gt;
+&lt;td&gt;r9d&lt;/td&gt;
+&lt;td&gt;r9w&lt;/td&gt;
+&lt;td&gt;r9b&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;第 6 参数&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;r10&lt;/td&gt;
+&lt;td&gt;r10d&lt;/td&gt;
+&lt;td&gt;r10w&lt;/td&gt;
+&lt;td&gt;r10b&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;临时&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;r11&lt;/td&gt;
+&lt;td&gt;r11d&lt;/td&gt;
+&lt;td&gt;r11w&lt;/td&gt;
+&lt;td&gt;r11b&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;临时&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;r12&lt;/td&gt;
+&lt;td&gt;r12d&lt;/td&gt;
+&lt;td&gt;r12w&lt;/td&gt;
+&lt;td&gt;r12b&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;被调用者保存&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;r13&lt;/td&gt;
+&lt;td&gt;r13d&lt;/td&gt;
+&lt;td&gt;r13w&lt;/td&gt;
+&lt;td&gt;r13b&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;被调用者保存&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;r14&lt;/td&gt;
+&lt;td&gt;r14d&lt;/td&gt;
+&lt;td&gt;r14w&lt;/td&gt;
+&lt;td&gt;r14b&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;被调用者保存&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;r15&lt;/td&gt;
+&lt;td&gt;r15d&lt;/td&gt;
+&lt;td&gt;r15w&lt;/td&gt;
+&lt;td&gt;r15b&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;被调用者保存&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</content:encoded></item><item><title>我为何学习和工作</title><link>https://jiheweihuan.github.io/posts/why-i-learn-and-work/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/why-i-learn-and-work/</guid><pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;首先，我是人，我活着，我的生存不需要失去人性。
 其次，我需要人生过得幸福和满足，做到一些有意义的事，建立一些有意义的关系。
 最后，我要把自己的人生时刻充满希望和幸福地活着，即使遇到问题，也不影响我的心情，因为悲伤和焦虑和攀比是最没用的东西，不能让我活的幸福。
 我的生命&lt;/p&gt;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;比例&lt;/th&gt;&lt;th&gt;项目&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;10%&lt;/td&gt;&lt;td&gt;父母&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5%&lt;/td&gt;&lt;td&gt;对象&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;15%&lt;/td&gt;&lt;td&gt;爱好&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;25%&lt;/td&gt;&lt;td&gt;事业&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;25%&lt;/td&gt;&lt;td&gt;存在&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5%&lt;/td&gt;&lt;td&gt;朋友&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</content:encoded></item><item><title>我何以活着</title><link>https://jiheweihuan.github.io/posts/how-l-live/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/how-l-live/</guid><description>聊一聊我为什么要活着，我为什么要学cs，为什么又因为cs痛苦</description><pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate><content:encoded>&lt;section&gt;&lt;h3&gt;1.为什么活着？&lt;a href=&quot;#1为什么活着&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;为了家庭，为了未来和过去的自己，为了不浪费存在本身。&lt;/p&gt;&lt;/section&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;比例&lt;/th&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;10%&lt;/td&gt;
+&lt;td&gt;父母&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5%&lt;/td&gt;
+&lt;td&gt;对象&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;15%&lt;/td&gt;
+&lt;td&gt;爱好&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;25%&lt;/td&gt;
+&lt;td&gt;事业&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;25%&lt;/td&gt;
+&lt;td&gt;存在&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5%&lt;/td&gt;
+&lt;td&gt;朋友&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</content:encoded></item><item><title>我何以活着</title><link>https://jiheweihuan.github.io/posts/how-l-live/</link><guid isPermaLink="true">https://jiheweihuan.github.io/posts/how-l-live/</guid><description>聊一聊我为什么要活着，我为什么要学cs，为什么又因为cs痛苦</description><pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate><content:encoded>&lt;section&gt;&lt;h3&gt;1.为什么活着？&lt;a href=&quot;#1为什么活着&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;为了家庭，为了未来和过去的自己，为了不浪费存在本身。&lt;/p&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h3&gt;2.为什么要学cs、ai？&lt;a href=&quot;#2为什么要学csai&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;更加前沿未来，小时候的理想，相似的朋友们，与生俱来的孤独感，个人小学初中的好奇与喜爱&lt;/p&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h3&gt;3.为什么学cs、ai痛苦&lt;a href=&quot;#3为什么学csai痛苦&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;大一却陷入了痛苦和内耗，一点都不喜欢，只想去更稳定平凡的职业，如父亲所说兴趣变成职业的痛苦和无休止竞争的自我怀疑，自己革了自己的命的痛苦感，当代码可以被生成，我感觉自己的生命和技术就像一个llm甚至还不如，我把自我的价值变成了与机器的比较和物化，精神极度痛苦&lt;/p&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h3&gt;4.为什么继续学？&lt;a href=&quot;#4为什么继续学&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;给小时候的自己圆梦，做点热爱的事情，
@@ -679,91 +916,91 @@ communicate steps(n)&lt;/p&gt;
 &lt;li&gt;&lt;strong&gt;HashMap&lt;/strong&gt;：存储&lt;strong&gt;键值对（key-value）&lt;/strong&gt;，通过键（key）快速查找值（value），键不可重复（重复会覆盖旧值），值可重复。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;HashSet&lt;/strong&gt;：存储&lt;strong&gt;单一元素（value）&lt;/strong&gt;，元素不可重复，本质上是通过 &lt;code&gt;HashMap&lt;/code&gt; 实现的（将元素作为 &lt;code&gt;HashMap&lt;/code&gt; 的 key，value 为固定空对象）。&lt;/li&gt;
 &lt;/ul&gt;&lt;/section&gt;
-&lt;section&gt;&lt;h3&gt;二、Java 中的语法区别&lt;a href=&quot;#二java-中的语法区别&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;特性&lt;/th&gt;&lt;th&gt;HashMap&lt;/th&gt;&lt;th&gt;HashSet&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;初始化&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;HashMap&amp;lt;K, V&amp;gt; map = new HashMap&amp;lt;&amp;gt;();&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;HashSet&amp;lt;E&amp;gt; set = new HashSet&amp;lt;&amp;gt;();&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;添加元素&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;put(key, value)&lt;/code&gt;：添加键值对，返回被覆盖的旧值（无则返回 null）&lt;/td&gt;&lt;td&gt;&lt;code&gt;add(element)&lt;/code&gt;：添加元素，成功返回 true（重复返回 false）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;删除元素&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;remove(key)&lt;/code&gt;：通过键删除键值对，返回被删除的值&lt;/td&gt;&lt;td&gt;&lt;code&gt;remove(element)&lt;/code&gt;：直接删除元素，返回是否成功&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;查找元素&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;containsKey(key)&lt;/code&gt;：判断键是否存在&lt;br /&gt;&lt;code&gt;get(key)&lt;/code&gt;：通过键获取值（无则返回 null）&lt;/td&gt;&lt;td&gt;&lt;code&gt;contains(element)&lt;/code&gt;：判断元素是否存在&lt;br /&gt;无 &lt;code&gt;get&lt;/code&gt; 方法（无需获取，只需判断存在性）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;遍历方式&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;遍历键：&lt;code&gt;keySet()&lt;/code&gt;&lt;br /&gt;遍历值：&lt;code&gt;values()&lt;/code&gt;&lt;br /&gt;遍历键值对：&lt;code&gt;entrySet()&lt;/code&gt;&lt;/td&gt;&lt;td&gt;遍历元素：&lt;code&gt;iterator()&lt;/code&gt; 或增强 for 循环&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;核心用途&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;存储映射关系（如字典、缓存）&lt;/td&gt;&lt;td&gt;去重、判断元素是否存在（如集合运算）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;示例&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;map.put(&quot;name&quot;, &quot;Alice&quot;);&lt;/code&gt;&lt;br /&gt;&lt;code&gt;String name = map.get(&quot;name&quot;); // &quot;Alice&quot;&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;set.add(&quot;Alice&quot;);&lt;/code&gt;&lt;br /&gt;&lt;code&gt;boolean has = set.contains(&quot;Alice&quot;); // true&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h3&gt;二、Java 中的语法区别&lt;a href=&quot;#二java-中的语法区别&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;特性&lt;/th&gt;
+&lt;th&gt;HashMap&lt;/th&gt;
+&lt;th&gt;HashSet&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;初始化&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;HashMap&amp;lt;K, V&amp;gt; map = new HashMap&amp;lt;&amp;gt;();&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;HashSet&amp;lt;E&amp;gt; set = new HashSet&amp;lt;&amp;gt;();&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;添加元素&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;put(key, value)&lt;/code&gt;：添加键值对，返回被覆盖的旧值（无则返回 null）&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;add(element)&lt;/code&gt;：添加元素，成功返回 true（重复返回 false）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;删除元素&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;remove(key)&lt;/code&gt;：通过键删除键值对，返回被删除的值&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;remove(element)&lt;/code&gt;：直接删除元素，返回是否成功&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;查找元素&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;containsKey(key)&lt;/code&gt;：判断键是否存在&lt;br /&gt;&lt;code&gt;get(key)&lt;/code&gt;：通过键获取值（无则返回 null）&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;contains(element)&lt;/code&gt;：判断元素是否存在&lt;br /&gt;无 &lt;code&gt;get&lt;/code&gt; 方法（无需获取，只需判断存在性）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;遍历方式&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;遍历键：&lt;code&gt;keySet()&lt;/code&gt;&lt;br /&gt;遍历值：&lt;code&gt;values()&lt;/code&gt;&lt;br /&gt;遍历键值对：&lt;code&gt;entrySet()&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;遍历元素：&lt;code&gt;iterator()&lt;/code&gt; 或增强 for 循环&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;核心用途&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;存储映射关系（如字典、缓存）&lt;/td&gt;
+&lt;td&gt;去重、判断元素是否存在（如集合运算）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;示例&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;map.put(&quot;name&quot;, &quot;Alice&quot;);&lt;/code&gt;&lt;br /&gt;&lt;code&gt;String name = map.get(&quot;name&quot;); // &quot;Alice&quot;&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;set.add(&quot;Alice&quot;);&lt;/code&gt;&lt;br /&gt;&lt;code&gt;boolean has = set.contains(&quot;Alice&quot;); // true&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h3&gt;三、Python 中的对应结构（dict 与 set）&lt;a href=&quot;#三python-中的对应结构dict-与-set&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Python 中没有 &lt;code&gt;HashMap&lt;/code&gt; 和 &lt;code&gt;HashSet&lt;/code&gt; 的类名，但功能对应：&lt;/p&gt;&lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;dict&lt;/code&gt;（字典）&lt;/strong&gt; 对应 &lt;code&gt;HashMap&lt;/code&gt;，存储键值对。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;set&lt;/code&gt;（集合）&lt;/strong&gt; 对应 &lt;code&gt;HashSet&lt;/code&gt;，存储单一元素。&lt;/li&gt;
-&lt;/ul&gt;&lt;p&gt;语法区别类似：&lt;/p&gt;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;特性&lt;/th&gt;&lt;th&gt;dict（对应 HashMap）&lt;/th&gt;&lt;th&gt;set（对应 HashSet）&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;初始化&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;d = {&quot;name&quot;: &quot;Alice&quot;}&lt;/code&gt; 或 &lt;code&gt;dict()&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;s = {&quot;Alice&quot;}&lt;/code&gt; 或 &lt;code&gt;set()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;添加元素&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;d[key] = value&lt;/code&gt; 或 &lt;code&gt;d.update({key: value})&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;s.add(element)&lt;/code&gt; 或 &lt;code&gt;s.update(iterable)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;删除元素&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;del d[key]&lt;/code&gt; 或 &lt;code&gt;d.pop(key)&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;s.remove(element)&lt;/code&gt;（不存在报错）或 &lt;code&gt;s.discard(element)&lt;/code&gt;（不报错）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;查找元素&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;key in d&lt;/code&gt;（判断键是否存在）&lt;br /&gt;&lt;code&gt;d.get(key)&lt;/code&gt;（获取值）&lt;/td&gt;&lt;td&gt;&lt;code&gt;element in s&lt;/code&gt;（判断元素是否存在）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;遍历方式&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;遍历键：&lt;code&gt;for key in d&lt;/code&gt;&lt;br /&gt;遍历值：&lt;code&gt;for val in d.values()&lt;/code&gt;&lt;br /&gt;遍历键值对：&lt;code&gt;for k, v in d.items()&lt;/code&gt;&lt;/td&gt;&lt;td&gt;遍历元素：&lt;code&gt;for elem in s&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/section&gt;
+&lt;/ul&gt;&lt;p&gt;语法区别类似：&lt;/p&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;特性&lt;/th&gt;
+&lt;th&gt;dict（对应 HashMap）&lt;/th&gt;
+&lt;th&gt;set（对应 HashSet）&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;初始化&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;d = {&quot;name&quot;: &quot;Alice&quot;}&lt;/code&gt; 或 &lt;code&gt;dict()&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;s = {&quot;Alice&quot;}&lt;/code&gt; 或 &lt;code&gt;set()&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;添加元素&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;d[key] = value&lt;/code&gt; 或 &lt;code&gt;d.update({key: value})&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;s.add(element)&lt;/code&gt; 或 &lt;code&gt;s.update(iterable)&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;删除元素&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;del d[key]&lt;/code&gt; 或 &lt;code&gt;d.pop(key)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;s.remove(element)&lt;/code&gt;（不存在报错）或 &lt;code&gt;s.discard(element)&lt;/code&gt;（不报错）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;查找元素&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;key in d&lt;/code&gt;（判断键是否存在）&lt;br /&gt;&lt;code&gt;d.get(key)&lt;/code&gt;（获取值）&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;element in s&lt;/code&gt;（判断元素是否存在）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;遍历方式&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;遍历键：&lt;code&gt;for key in d&lt;/code&gt;&lt;br /&gt;遍历值：&lt;code&gt;for val in d.values()&lt;/code&gt;&lt;br /&gt;遍历键值对：&lt;code&gt;for k, v in d.items()&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;遍历元素：&lt;code&gt;for elem in s&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h3&gt;四、总结：核心语法差异点&lt;a href=&quot;#四总结核心语法差异点&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;存储内容&lt;/strong&gt;：&lt;code&gt;HashMap&lt;/code&gt; 存键值对，&lt;code&gt;HashSet&lt;/code&gt; 存单一元素。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;核心方法&lt;/strong&gt;：
@@ -1109,52 +1346,52 @@ C++标准未规定具体算法，但主流实现（如GCC的 &lt;code&gt;libstdc
 &lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;16&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;// 比较操作&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;17&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;void&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;compare_tuples&lt;/span&gt;&lt;span&gt;() {&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;18&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;span&gt;    &lt;/span&gt;&lt;/span&gt;&lt;span&gt;tuple&lt;/span&gt;&lt;span&gt;&amp;lt;int&lt;/span&gt;&lt;span&gt;, string&lt;/span&gt;&lt;span&gt;&amp;gt;&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;t1&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;span&gt;, &lt;/span&gt;&lt;span&gt;&quot;apple&quot;&lt;/span&gt;&lt;span&gt;);&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;19&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;span&gt;    &lt;/span&gt;&lt;/span&gt;&lt;span&gt;tuple&lt;/span&gt;&lt;span&gt;&amp;lt;int&lt;/span&gt;&lt;span&gt;, string&lt;/span&gt;&lt;span&gt;&amp;gt;&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;t2&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;, &lt;/span&gt;&lt;span&gt;&quot;banana&quot;&lt;/span&gt;&lt;span&gt;);&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;20&lt;/div&gt;&lt;/div&gt;&lt;div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;21&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;    &lt;/span&gt;&lt;span&gt;if&lt;/span&gt;&lt;span&gt; (t1 &lt;/span&gt;&lt;span&gt;&amp;lt;&lt;/span&gt;&lt;span&gt; t2) {&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;22&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;span&gt;        &lt;/span&gt;&lt;/span&gt;&lt;span&gt;cout &lt;/span&gt;&lt;span&gt;&amp;lt;&amp;lt;&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;&quot;t1 &amp;lt; t2&quot;&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;&amp;lt;&amp;lt;&lt;/span&gt;&lt;span&gt; endl;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;23&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;span&gt;    &lt;/span&gt;&lt;/span&gt;&lt;span&gt;}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;24&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;25&lt;/div&gt;&lt;/div&gt;&lt;div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;26&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;// 连接tuple&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;27&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;template&lt;/span&gt;&lt;span&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;typename&lt;/span&gt;&lt;span&gt;... &lt;/span&gt;&lt;span&gt;T1&lt;/span&gt;&lt;span&gt;, &lt;/span&gt;&lt;span&gt;typename&lt;/span&gt;&lt;span&gt;... &lt;/span&gt;&lt;span&gt;T2&lt;/span&gt;&lt;span&gt;&amp;gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;28&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;auto&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;tuple_cat_example&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;tuple&lt;/span&gt;&lt;span&gt;&lt;span&gt;&amp;lt;T1...&amp;gt; &lt;/span&gt;&lt;span&gt;t1&lt;/span&gt;&lt;span&gt;, &lt;/span&gt;&lt;/span&gt;&lt;span&gt;tuple&lt;/span&gt;&lt;span&gt;&lt;span&gt;&amp;lt;T2...&amp;gt; &lt;/span&gt;&lt;span&gt;t2&lt;/span&gt;&lt;span&gt;) {&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;29&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;    &lt;/span&gt;&lt;span&gt;return&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;tuple_cat&lt;/span&gt;&lt;span&gt;(t1, t2);&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;30&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;span&gt;展开&lt;/span&gt;&lt;span&gt;收起&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;/section&gt;
-&lt;section&gt;&lt;h2&gt;3. 主要区别对比&lt;a href=&quot;#3-主要区别对比&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;特性&lt;/th&gt;&lt;th&gt;Python Tuple&lt;/th&gt;&lt;th&gt;C++ Tuple&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;可变性&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;不可变&lt;/td&gt;&lt;td&gt;不可变&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;类型要求&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;可包含不同类型&lt;/td&gt;&lt;td&gt;可包含不同类型&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;访问方式&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;t[index]&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;get&amp;lt;index&amp;gt;(t)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;解包&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;直接解包 &lt;code&gt;a, b = t&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;auto [a, b] = t&lt;/code&gt; (C++17)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;动态性&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;运行时确定长度&lt;/td&gt;&lt;td&gt;编译时确定长度和类型&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;作为字典键&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;可以（因为不可变）&lt;/td&gt;&lt;td&gt;可以（需要hash支持）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;性能&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;相对较慢&lt;/td&gt;&lt;td&gt;编译时优化，零成本抽象&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;3. 主要区别对比&lt;a href=&quot;#3-主要区别对比&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;特性&lt;/th&gt;
+&lt;th&gt;Python Tuple&lt;/th&gt;
+&lt;th&gt;C++ Tuple&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;可变性&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;不可变&lt;/td&gt;
+&lt;td&gt;不可变&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;类型要求&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;可包含不同类型&lt;/td&gt;
+&lt;td&gt;可包含不同类型&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;访问方式&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;t[index]&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;get&amp;lt;index&amp;gt;(t)&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;解包&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;直接解包 &lt;code&gt;a, b = t&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;auto [a, b] = t&lt;/code&gt; (C++17)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;动态性&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;运行时确定长度&lt;/td&gt;
+&lt;td&gt;编译时确定长度和类型&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;作为字典键&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;可以（因为不可变）&lt;/td&gt;
+&lt;td&gt;可以（需要hash支持）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;性能&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;相对较慢&lt;/td&gt;
+&lt;td&gt;编译时优化，零成本抽象&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h2&gt;4. 实用示例对比&lt;a href=&quot;#4-实用示例对比&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;section&gt;&lt;h3&gt;Python示例&lt;a href=&quot;#python示例&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;1&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;# 交换变量&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;2&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;span&gt;a, b &lt;/span&gt;&lt;span&gt;=&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;span&gt;, &lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;3&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;span&gt;a, b &lt;/span&gt;&lt;span&gt;=&lt;/span&gt;&lt;span&gt; b, a  &lt;/span&gt;&lt;/span&gt;&lt;span&gt;# 使用tuple交换&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;4&lt;/div&gt;&lt;/div&gt;&lt;div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;5&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;# 函数多返回值&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;6&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;def&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;get_user_info&lt;/span&gt;&lt;span&gt;():&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;7&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;    &lt;/span&gt;&lt;span&gt;return&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;&quot;John&quot;&lt;/span&gt;&lt;span&gt;, &lt;/span&gt;&lt;span&gt;25&lt;/span&gt;&lt;span&gt;, &lt;/span&gt;&lt;span&gt;&quot;Developer&quot;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;8&lt;/div&gt;&lt;/div&gt;&lt;div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;9&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;span&gt;name, age, job &lt;/span&gt;&lt;span&gt;=&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;get_user_info&lt;/span&gt;&lt;span&gt;()&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;10&lt;/div&gt;&lt;/div&gt;&lt;div&gt;
@@ -1200,47 +1437,47 @@ C++标准未规定具体算法，但主流实现（如GCC的 &lt;code&gt;libstdc
 &lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;37&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;    &lt;/span&gt;&lt;span&gt;def&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;__iter__&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;self&lt;/span&gt;&lt;span&gt;):&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;38&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;        &lt;/span&gt;&lt;span&gt;return&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;self&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;39&lt;/div&gt;&lt;/div&gt;&lt;div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;40&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;    &lt;/span&gt;&lt;span&gt;def&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;__next__&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;self&lt;/span&gt;&lt;span&gt;):&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;41&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;        &lt;/span&gt;&lt;span&gt;if&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;self&lt;/span&gt;&lt;span&gt;&lt;span&gt;.current &lt;/span&gt;&lt;span&gt;&amp;lt;=&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;&lt;span&gt;0&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;42&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;            &lt;/span&gt;&lt;span&gt;raise&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;StopIteration&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;43&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;        &lt;/span&gt;&lt;span&gt;else&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;44&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;span&gt;            &lt;/span&gt;&lt;/span&gt;&lt;span&gt;num &lt;/span&gt;&lt;span&gt;=&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;self&lt;/span&gt;&lt;span&gt;.current&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;45&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;            &lt;/span&gt;&lt;span&gt;self&lt;/span&gt;&lt;span&gt;&lt;span&gt;.current &lt;/span&gt;&lt;span&gt;-=&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;46&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;            &lt;/span&gt;&lt;span&gt;return&lt;/span&gt;&lt;span&gt; num&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;47&lt;/div&gt;&lt;/div&gt;&lt;div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;48&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;print&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;&quot;Custom iterator: &quot;&lt;/span&gt;&lt;span&gt;, &lt;/span&gt;&lt;span&gt;end&lt;/span&gt;&lt;span&gt;=&lt;/span&gt;&lt;span&gt;&quot;&quot;&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;49&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;span&gt;counter &lt;/span&gt;&lt;span&gt;=&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;span&gt;CountDown&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;/span&gt;&lt;span&gt;3&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;50&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;for&lt;/span&gt;&lt;span&gt; num &lt;/span&gt;&lt;span&gt;in&lt;/span&gt;&lt;span&gt; counter:&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;51&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;    &lt;/span&gt;&lt;span&gt;print&lt;/span&gt;&lt;span&gt;(num, &lt;/span&gt;&lt;span&gt;end&lt;/span&gt;&lt;span&gt;=&lt;/span&gt;&lt;span&gt;&quot; &quot;&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;span&gt;展开&lt;/span&gt;&lt;span&gt;收起&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;输出：&lt;/strong&gt;&lt;/p&gt;&lt;div&gt;&lt;figure&gt;&lt;figcaption&gt;&lt;/figcaption&gt;&lt;pre&gt;&lt;code&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;1&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;List iteration: 1 2 3 4 5&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;2&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;Manual iteration: 1 2 3 4 5&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;3&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;Dict iteration (keys): a b c&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;4&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;Dict iteration (items): a:1 b:2 c:3&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;5&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;Custom iterator: 3 2 1&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/code&gt;&lt;/pre&gt;&lt;div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;hr /&gt;&lt;/section&gt;
-&lt;section&gt;&lt;h3&gt;C++ 与 Python 迭代器的对比总结&lt;a href=&quot;#c-与-python-迭代器的对比总结&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;特性&lt;/th&gt;&lt;th&gt;C++&lt;/th&gt;&lt;th&gt;Python&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;核心概念&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;类似智能指针，是 STL 算法的基石。&lt;/td&gt;&lt;td&gt;遵循迭代器协议（&lt;code&gt;__iter__&lt;/code&gt;, &lt;code&gt;__next__&lt;/code&gt;），是 &lt;code&gt;for&lt;/code&gt; 循环的基础。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;获取方式&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;通过容器的 &lt;code&gt;begin()&lt;/code&gt;, &lt;code&gt;end()&lt;/code&gt; 等方法。&lt;/td&gt;&lt;td&gt;通过内置函数 &lt;code&gt;iter()&lt;/code&gt; 作用于可迭代对象。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;遍历方式&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;使用 &lt;code&gt;++it&lt;/code&gt; 移动，&lt;code&gt;*it&lt;/code&gt; 解引用。&lt;/td&gt;&lt;td&gt;使用 &lt;code&gt;next()&lt;/code&gt; 函数或 &lt;code&gt;__next__()&lt;/code&gt; 方法。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;结束判断&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;将迭代器与 &lt;code&gt;end()&lt;/code&gt; 返回的尾后迭代器比较。&lt;/td&gt;&lt;td&gt;捕获 &lt;code&gt;StopIteration&lt;/code&gt; 异常。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;类别&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;分为多种（输入、输出、前向、双向、随机访问），功能不同。&lt;/td&gt;&lt;td&gt;协议统一，但行为可能不同（如序列是顺序，字典是键的顺序）。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;语法糖&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;基于范围的 for 循环 (&lt;code&gt;for (auto x : container)&lt;/code&gt;)。&lt;/td&gt;&lt;td&gt;&lt;code&gt;for&lt;/code&gt; 循环 (&lt;code&gt;for x in iterable:&lt;/code&gt;)。&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h3&gt;C++ 与 Python 迭代器的对比总结&lt;a href=&quot;#c-与-python-迭代器的对比总结&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;特性&lt;/th&gt;
+&lt;th&gt;C++&lt;/th&gt;
+&lt;th&gt;Python&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;核心概念&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;类似智能指针，是 STL 算法的基石。&lt;/td&gt;
+&lt;td&gt;遵循迭代器协议（&lt;code&gt;__iter__&lt;/code&gt;, &lt;code&gt;__next__&lt;/code&gt;），是 &lt;code&gt;for&lt;/code&gt; 循环的基础。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;获取方式&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;通过容器的 &lt;code&gt;begin()&lt;/code&gt;, &lt;code&gt;end()&lt;/code&gt; 等方法。&lt;/td&gt;
+&lt;td&gt;通过内置函数 &lt;code&gt;iter()&lt;/code&gt; 作用于可迭代对象。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;遍历方式&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;使用 &lt;code&gt;++it&lt;/code&gt; 移动，&lt;code&gt;*it&lt;/code&gt; 解引用。&lt;/td&gt;
+&lt;td&gt;使用 &lt;code&gt;next()&lt;/code&gt; 函数或 &lt;code&gt;__next__()&lt;/code&gt; 方法。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;结束判断&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;将迭代器与 &lt;code&gt;end()&lt;/code&gt; 返回的尾后迭代器比较。&lt;/td&gt;
+&lt;td&gt;捕获 &lt;code&gt;StopIteration&lt;/code&gt; 异常。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;类别&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;分为多种（输入、输出、前向、双向、随机访问），功能不同。&lt;/td&gt;
+&lt;td&gt;协议统一，但行为可能不同（如序列是顺序，字典是键的顺序）。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;语法糖&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;基于范围的 for 循环 (&lt;code&gt;for (auto x : container)&lt;/code&gt;)。&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;for&lt;/code&gt; 循环 (&lt;code&gt;for x in iterable:&lt;/code&gt;)。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/section&gt;
 &lt;section&gt;&lt;h3&gt;总结&lt;a href=&quot;#总结&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Iterator 是一个强大的抽象工具&lt;/strong&gt;，它让你可以用相同或相似的代码来处理各种不同的数据结构。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;在 C++ 中&lt;/strong&gt;，迭代器是 STL 六大组件之一，与算法和容器紧密配合，是编写通用、高效 C++ 代码的关键。&lt;/li&gt;
